@@ -1,0 +1,647 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>محوّل المواقع إلى PDF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0f1d;--bg2:#0d1426;--card:#111a2e;--card2:#16213a;--line:#223150;--line2:#2c3d63;--txt:#e8edf7;--mut:#8e9bb8;
+--acc:#e0b354;--acc2:#f3d48b;--accbg:rgba(224,179,84,.12);--ok:#34c38f;--bad:#ef5b5b;--warn:#f0a73a;--info:#4fa3f7;--r:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 100% -10%,#1a2546 0%,transparent 60%),var(--bg);color:var(--txt);
+ font-family:'Tajawal','Segoe UI',Tahoma,Arial,sans-serif;font-size:14.5px;min-height:100vh}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#26365a;border-radius:10px;border:2px solid var(--bg)}::-webkit-scrollbar-track{background:transparent}
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.side{position:sticky;top:0;height:100vh;background:linear-gradient(180deg,#0e1730,#0a1124);border-left:1px solid var(--line);display:flex;flex-direction:column;padding:18px 14px;gap:6px}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 6px 16px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.brand .lg{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--acc),#b9862b);display:grid;place-items:center;color:#1a1204;font-weight:900;font-size:13px;box-shadow:0 6px 18px rgba(224,179,84,.25)}
+.brand b{display:block;font-size:15px;line-height:1.3}.brand small{color:var(--mut);font-size:11.5px}
+.tabs{display:flex;flex-direction:column;gap:4px}
+.tab{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:11px;cursor:pointer;color:var(--mut);font-weight:600;transition:.15s;border:1px solid transparent}
+.tab:hover{background:var(--card2);color:var(--txt)}
+.tab.on{background:var(--accbg);color:var(--acc2);border-color:rgba(224,179,84,.35);box-shadow:inset -3px 0 0 var(--acc)}
+.side .foot{margin-top:auto;color:var(--mut);font-size:12px;text-align:center;line-height:1.8;border-top:1px solid var(--line);padding-top:12px}
+.side .foot a{color:var(--acc);text-decoration:none}
+.wrap{padding:22px 28px;max-width:1280px;width:100%}
+.ptitle{display:flex;align-items:center;justify-content:space-between;margin:0 0 16px}
+.ptitle h2{margin:0;font-size:22px}.ptitle p{margin:4px 0 0;color:var(--mut);font-size:13px}
+.ver{font-size:11.5px;color:var(--mut);background:var(--card2);border:1px solid var(--line);padding:4px 10px;border-radius:20px;direction:ltr}
+.card{background:linear-gradient(180deg,var(--card),#0f1729);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:16px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.card h3{margin:0 0 14px;font-size:15.5px;color:var(--acc2);display:flex;align-items:center;gap:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+label.f{display:flex;flex-direction:column;gap:6px;color:var(--mut);font-size:12.5px}
+input[type=text],input[type=number],input[type=search],select,textarea{background:var(--bg2);border:1px solid var(--line2);color:var(--txt);border-radius:10px;padding:10px 12px;font:inherit;width:100%;transition:border .15s,box-shadow .15s;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(224,179,84,.15)}
+textarea{min-height:110px;direction:ltr;text-align:left}
+input.url{direction:ltr;text-align:left;font-size:15px;padding:12px 14px}
+.chk{display:flex;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:10px 12px;cursor:pointer;user-select:none;transition:.15s}
+.chk:hover{border-color:var(--line2)}
+.chk:has(input:checked){border-color:rgba(224,179,84,.55);background:var(--accbg)}
+.chk input{accent-color:var(--acc);width:17px;height:17px;flex:none}
+.chk span small{display:block;color:var(--mut);font-size:11.5px;margin-top:2px;line-height:1.5}
+.btn{background:linear-gradient(135deg,var(--acc),#c99632);color:#1a1204;border:0;border-radius:11px;padding:11px 20px;cursor:pointer;font:inherit;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:transform .1s,filter .15s;box-shadow:0 4px 14px rgba(224,179,84,.2)}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(1px)}
+.btn.sec{background:var(--card2);color:var(--txt);border:1px solid var(--line2);box-shadow:none}.btn.sec:hover{border-color:var(--acc)}
+.btn.red{background:linear-gradient(135deg,#ef5b5b,#c94343);color:#fff;box-shadow:none}.btn.warn{background:linear-gradient(135deg,#f0a73a,#d48a1f);color:#1a1204;box-shadow:none}
+.btn.sm{padding:7px 12px;font-size:12.5px;border-radius:9px}
+.btn:disabled{opacity:.45;cursor:default;filter:none}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;background:var(--bg2);border:1px solid var(--line2);border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg label{padding:8px 16px;cursor:pointer;color:var(--mut);border-radius:9px;transition:.15s} .seg input{display:none}
+.seg label:has(input:checked){background:linear-gradient(135deg,var(--acc),#c99632);color:#1a1204;font-weight:700}
+.bar{height:12px;background:var(--bg2);border-radius:20px;overflow:hidden;margin:12px 0;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#c99632,var(--acc2));width:0;transition:width .4s;border-radius:20px}
+.log{background:#070b16;border:1px solid var(--line);border-radius:12px;height:280px;overflow:auto;padding:12px;font-family:Consolas,'Cascadia Mono',monospace;font-size:12px;white-space:pre-wrap;direction:ltr;text-align:left;color:#aeb9d3;line-height:1.6}
+.files{max-height:320px;overflow:auto}.fi{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);align-items:center}
+.fi:hover{background:var(--card2)}
+.fi a,.res a{color:var(--txt);text-decoration:none}.fi a:hover,.res a:hover{color:var(--acc2)} .fi small{color:var(--mut);white-space:nowrap}
+.main{background:linear-gradient(135deg,rgba(224,179,84,.14),rgba(224,179,84,.05));border:1px solid rgba(224,179,84,.45);border-radius:12px;padding:12px 14px;margin-bottom:12px;display:none}.main a{color:var(--acc2);font-weight:700}
+.st{padding:4px 12px;border-radius:20px;font-size:12px;background:var(--card2);border:1px solid var(--line2)}.st.done{background:rgba(52,195,143,.15);color:#6fe0b6;border-color:rgba(52,195,143,.4)}
+.st.error{background:rgba(239,91,91,.15);color:#ff9b9b;border-color:rgba(239,91,91,.4)}.st.paused{background:rgba(240,167,58,.15);color:#ffc77a;border-color:rgba(240,167,58,.4)}
+.st.running{background:rgba(79,163,247,.15);color:#8cc4ff;border-color:rgba(79,163,247,.4)}
+.hide{display:none!important}
+.stats{display:flex;gap:8px;flex-wrap:wrap}.stats span{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:6px 11px;font-size:12.5px;color:var(--mut)}
+.stats b{color:var(--acc2);font-weight:700;unicode-bidi:isolate}.hint{color:var(--mut);font-size:12.5px;line-height:1.7}
+.plist{max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--bg2)}
+.pi{display:grid;grid-template-columns:22px 92px 130px 1fr auto;gap:10px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);cursor:pointer;transition:.1s}
+.pi:hover{background:var(--card2)} .pi:has(input:checked){background:rgba(224,179,84,.06)} .pi input{accent-color:var(--acc);width:16px;height:16px}
+.pi .d{color:var(--mut);font-size:12px;direction:ltr;text-align:right}.pi .s{color:var(--acc);font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pi .t{overflow:hidden}.pi .t small{display:block;color:var(--mut);font-size:11px;direction:ltr;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{font-size:11px;padding:2px 9px;border-radius:12px;background:rgba(52,195,143,.14);color:#7fe3bd;border:1px solid rgba(52,195,143,.3)}
+.pill{font-size:12px;padding:4px 12px;border-radius:20px;background:var(--accbg);color:var(--acc2);border:1px solid rgba(224,179,84,.35)}
+.libgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;max-height:580px;overflow:auto;padding:2px}
+.lb{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--txt);transition:.15s}
+.lb:hover{border-color:var(--acc);transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.25)} .lb .nm{font-weight:700;font-size:13.5px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.6}
+.lb .mt{color:var(--mut);font-size:11.5px;display:flex;justify-content:space-between;gap:6px}
+.pbar{height:5px;background:#070b16;border-radius:4px;overflow:hidden}.pbar i{display:block;height:100%;background:linear-gradient(90deg,#c99632,var(--acc2))}
+.ic{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:6px;background:#1f2d4f;color:var(--acc2);text-transform:uppercase;letter-spacing:.5px}
+.pfr{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);transition:.1s}
+.pfr:hover{background:var(--card2)} .pfr.sel{background:rgba(224,179,84,.07);box-shadow:inset -3px 0 0 var(--acc)}
+.pfr small{color:var(--mut)} .pfr .row{gap:5px} .pfr .mgc{accent-color:var(--acc);width:16px;height:16px;vertical-align:middle}
+.hero{background:radial-gradient(600px 200px at 100% 0,rgba(224,179,84,.13),transparent 70%),linear-gradient(180deg,#13203a,#0f1729);border-color:rgba(224,179,84,.28)}
+.hero h3{font-size:17px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn.big{padding:13px 26px;font-size:15px;border-radius:12px}
+.sub{color:var(--mut);font-size:12.5px;margin:14px 0 8px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips .chk{padding:7px 14px;border-radius:30px;gap:8px}
+.chips .chk span small{display:inline;margin:0 6px 0 0;font-size:11px}
+.chips .chk input{width:15px;height:15px}
+details.adv{padding:0}
+details.adv>summary{list-style:none;padding:16px 18px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;border-radius:var(--r)}
+details.adv>summary::-webkit-details-marker{display:none}
+details.adv>summary h3{margin:0}
+details.adv>summary::after{content:"▾";color:var(--mut);font-size:16px;transition:transform .2s}
+details.adv[open]>summary::after{transform:rotate(180deg)}
+details.adv>summary:hover{background:rgba(255,255,255,.02)}
+details.adv>.grid{padding:0 18px 18px}
+#k_res{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:12px;margin-top:14px}
+#k_res .res{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px;transition:.15s}
+#k_res .res:hover{border-color:var(--line2);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+#k_res .res b{font-size:14.5px;line-height:1.6}
+#prog{border-color:rgba(79,163,247,.3)}
+.toolst{margin:8px 0 2px;font-size:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.toolst .okk{color:#6fe0b6}.toolst .no{color:#ffb36b}
+.mergebar{background:linear-gradient(135deg,rgba(224,179,84,.10),rgba(79,163,247,.06));border:1px solid rgba(224,179,84,.35);border-radius:12px;padding:14px;margin-top:12px}
+.proj{display:grid;grid-template-columns:1fr auto;gap:12px;padding:16px;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:var(--bg2);transition:.15s}
+.proj:hover{border-color:var(--line2)}
+.proj b{font-size:16px}.proj .m{color:var(--mut);font-size:12px;margin-top:6px;display:flex;flex-wrap:wrap;gap:6px}.proj .m span{background:var(--card2);border:1px solid var(--line);padding:2px 9px;border-radius:20px}
+.res{padding:12px;border-bottom:1px solid var(--line)}.res .h{display:flex;justify-content:space-between;gap:10px}.res .sn{color:#c7d0e2;font-size:13px;margin-top:6px;line-height:1.8}
+mark{background:var(--acc);color:#111;border-radius:3px;padding:0 2px}
+details summary{cursor:pointer;color:var(--mut)}
+@media (max-width:900px){
+.side{padding:10px 10px 6px;gap:4px;border-left:0;border-bottom:1px solid var(--line)}.brand{padding:0 4px 8px;margin-bottom:4px}
+.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{white-space:nowrap;flex:none}
+.ptitle h2{font-size:18px}.ptitle p{font-size:12px}.card{padding:14px}.hero h3{font-size:15.5px}
+.grid{grid-template-columns:1fr!important}.btn.big{width:100%;justify-content:center}
+.pi{grid-template-columns:22px 1fr auto}.proj{grid-template-columns:1fr}.proj .row{justify-content:flex-start!important}
+.pfr{grid-template-columns:1fr}.pfr .row{justify-content:flex-start}.pi .d,.pi .s{display:none}
+.log{height:220px}.libgrid{grid-template-columns:1fr}
+details.adv>.grid{padding:0 12px 14px}
+.app{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:column}.tabs{flex-direction:row;flex-wrap:wrap}.tab{padding:8px 12px}.side .foot{display:none}.wrap{padding:14px}}
+</style></head><body>
+<div class="app">
+<aside class="side">
+ <div class="brand"><div class="lg">PDF</div><div><b>محوّل المواقع</b><small>إلى PDF وجامع الوثائق</small></div></div>
+ <div class="tabs">
+  <div class="tab on" data-t="pdf">📄 تحويل إلى PDF</div><div class="tab" data-t="docs">📥 تنزيل الوثائق</div>
+  <div class="tab" data-t="batch">📋 قائمة مواقع</div><div class="tab hide" data-t="books">📚 البحث عن كتاب</div>
+  <div class="tab" data-t="proj">📁 المشاريع والبحث</div><div class="tab hide" data-t="lib">📖 مكتبتي</div></div>
+ <div class="foot">تطوير أبو عبدالله الشامي<br><a href="https://wa.me/963968744241" target="_blank">💬 تواصل مع المطور</a></div>
+</aside>
+<main class="wrap">
+<div class="ptitle"><div><h2 id="pt_h">📄 تحويل إلى PDF</h2><p id="pt_p"></p></div><span class="ver">Android 1.0</span></div>
+
+<!-- ============ تبويب PDF ============ -->
+<div id="t-pdf">
+<div class="card hero"><h3>🌐 الموقع المراد تحويله</h3>
+ <div class="row" style="margin-bottom:12px"><div class="seg">
+  <label><input type="radio" name="mode" value="site" checked><span>الموقع كاملاً (مرتب)</span></label>
+  <label><input type="radio" name="mode" value="single"><span>صفحة واحدة</span></label>
+  <label><input type="radio" name="mode" value="crawl"><span>زحف على الروابط</span></label>
+  <label><input type="radio" name="mode" value="list"><span>قائمة روابط</span></label></div></div>
+ <div class="grid" style="grid-template-columns:2fr 1fr">
+  <input type="text" class="url" id="p_url" placeholder="https://example.com">
+  <input type="text" id="p_proj" placeholder="اسم المشروع / المجلد (اختياري — افتراضياً اسم الموقع)"></div>
+ <textarea id="p_list" class="hide" style="margin-top:10px" placeholder="ضع رابطاً في كل سطر"></textarea>
+ <div class="actions"><button class="btn big" id="go_pdf">▶ تحويل الكل مباشرة</button><button class="btn sec big" id="disc_pdf">🔍 اكتشاف المقالات واختيارها</button></div>
+ <div class="grid crawlopt" style="margin-top:12px">
+  <label class="f">أقصى عدد صفحات<input type="number" id="p_max" value="1000" min="1"></label>
+  <label class="f onlycrawl hide">عمق الزحف<input type="number" id="p_depth" value="2" min="0"></label>
+  <label class="f onlysite">الترتيب<select id="p_order"><option value="asc">من الأقدم إلى الأحدث</option><option value="desc">من الأحدث إلى الأقدم</option><option value="pages_first">الصفحات الثابتة أولاً</option></select></label>
+  <label class="f">روابط تحتوي على (فاصلة ,)<input type="text" id="p_inc" placeholder="/articles/, /blog/"></label>
+  <label class="f">استبعاد الروابط التي تحتوي<input type="text" id="p_exc" placeholder="/tag/, /author/"></label>
+  <label class="chk onlysite"><input type="checkbox" id="p_withpages" checked><span>تضمين الصفحات الثابتة<small>من نحن، اتصل بنا...</small></span></label>
+  <label class="chk onlycrawl hide"><input type="checkbox" id="p_samepath"><span>ضمن نفس المسار فقط</span></label>
+  <label class="chk onlycrawl hide"><input type="checkbox" id="p_subs" checked><span>تضمين النطاقات الفرعية</span></label>
+ </div>
+ <div class="grid" style="margin-top:12px">
+  <label class="chk"><input type="checkbox" id="p_split" checked><span>📂 كل قسم في مجلد<small>حسب تصنيفات الموقع أو مسار الرابط</small></span></label>
+  <label class="chk hide"><input type="checkbox" id="p_epub"><span>📱 كتاب EPUB<small>للهاتف وأجهزة القراءة، مع الصور</small></span></label>
+  <label class="chk"><input type="checkbox" id="p_onlynew" checked><span>🆕 تحويل الجديد فقط<small>يتخطى ما حُوِّل سابقاً في نفس المشروع</small></span></label>
+  <label class="chk"><input type="checkbox" id="p_headed" checked><span>🛡 إظهار المتصفح<small>يظهر أسفل الشاشة عند صفحة «أنا إنسان» لتجتازها بنفسك مرة واحدة</small></span></label>
+ </div>
+</div>
+
+<details class="card adv" open><summary><h3>🧹 التنظيف — ما الذي لا تريده في الـ PDF</h3></summary><div class="grid">
+ <label class="chk"><input type="checkbox" id="p_ads" checked><span>حذف الإعلانات</span></label>
+ <label class="chk"><input type="checkbox" id="p_chrome" checked><span>حذف الهوامش الجانبية والقوائم<small>الترويسة، التذييل، الشريط الجانبي، التعليقات</small></span></label>
+ <label class="chk"><input type="checkbox" id="p_popups" checked><span>حذف النوافذ المنبثقة</span></label>
+ <label class="chk"><input type="checkbox" id="p_reader" checked><span>وضع القراءة (المحتوى فقط)</span></label>
+ <label class="chk"><input type="checkbox" id="p_noimg"><span>بدون صور</span></label>
+ <label class="chk"><input type="checkbox" id="p_bg" checked><span>طباعة الخلفيات والألوان</span></label>
+ <label class="f" style="grid-column:1/-1">عناصر إضافية للحذف (محددات CSS)<input type="text" id="p_custom" style="direction:ltr" placeholder=".author-box, #newsletter"></label>
+</div></details>
+
+<details class="card adv"><summary><h3>📐 الصفحة والترقيم</h3></summary><div class="grid">
+ <label class="f">هامش الصفحة<select id="p_margin"><option value="none">بدون هامش</option><option value="small" selected>صغير</option><option value="normal">عادي</option><option value="wide">عريض</option></select></label>
+ <label class="f">حجم الورق<select id="p_paper"><option>A4</option><option>A3</option><option>A5</option><option>Letter</option></select></label>
+ <label class="f">الاتجاه<select id="p_land"><option value="">عمودي</option><option value="1">أفقي</option></select></label>
+ <label class="f">التكبير<select id="p_scale"><option value="0.7">70%</option><option value="0.8">80%</option><option value="0.9">90%</option><option value="1" selected>100%</option><option value="1.1">110%</option><option value="1.25">125%</option></select></label>
+ <label class="f">نمط العرض<select id="p_media"><option value="screen">كما يظهر على الشاشة</option><option value="print">نمط الطباعة الخاص بالموقع</option></select></label>
+ <label class="f">شكل الترقيم<select id="p_numfmt"><option value="none">بدون ترقيم</option><option value="n">1</option><option value="dash" selected>- 1 -</option><option value="of">1 / 50</option><option value="page">Page 1 of 50</option></select></label>
+ <label class="f">موضع الرقم<select id="p_numpos"><option value="bottom-center">أسفل الوسط</option><option value="bottom-left">أسفل اليسار</option><option value="bottom-right">أسفل اليمين</option><option value="top-center">أعلى الوسط</option></select></label>
+ <label class="f">ابدأ الترقيم من<input type="number" id="p_numstart" value="1" min="0"></label>
+ <label class="chk"><input type="checkbox" id="p_numfiles" checked><span>ترقيم أسماء الملفات</span></label>
+ <label class="chk"><input type="checkbox" id="p_numtitle" checked><span>🔢 الرقم من عنوان المقال<small>«الحلقة الرابعة والعشرون» ← 0024</small></span></label>
+ <label class="chk"><input type="checkbox" id="p_datename" checked><span>التاريخ في اسم الملف</span></label>
+ <label class="chk"><input type="checkbox" id="p_numeach"><span>ترقيم صفحات كل ملف منفرد</span></label>
+ <label class="f">عنوان الكتاب<input type="text" id="p_title" placeholder="اختياري"></label>
+ <label class="f">انتظار بين الصفحات (ثانية)<input type="number" id="p_delay" value="0.5" step="0.1" min="0"></label>
+</div></details>
+</div>
+
+<!-- ============ تبويب الوثائق ============ -->
+<div id="t-docs" class="hide">
+<div class="card hero"><h3>🌐 الموقع المراد فحصه</h3>
+ <div class="grid" style="grid-template-columns:2fr 1fr">
+  <input type="text" class="url" id="d_url" placeholder="https://example.gov.sy">
+  <input type="text" id="d_proj" placeholder="اسم المشروع / المجلد (اختياري)"></div>
+ <div class="sub">أنواع الملفات المطلوبة</div>
+ <div class="chips">
+  <label class="chk"><input type="checkbox" class="dt" value="pdf" checked><span>PDF</span></label>
+  <label class="chk"><input type="checkbox" class="dt" value="doc" checked><span>DOC</span></label>
+  <label class="chk"><input type="checkbox" class="dt" value="docx" checked><span>DOCX</span></label>
+  <label class="chk"><input type="checkbox" class="dt" value="xls"><span>Excel</span></label>
+  <label class="chk"><input type="checkbox" class="dt" value="ppt"><span>PowerPoint</span></label>
+  <label class="chk"><input type="checkbox" class="dt" value="rtf"><span>RTF</span></label>
+  <label class="chk"><input type="checkbox" class="dt" value="odt"><span>OpenDocument</span></label>
+  <label class="chk"><input type="checkbox" class="dt" value="epub"><span>EPUB</span></label>
+  <label class="chk"><input type="checkbox" class="dt" value="txt"><span>TXT</span></label>
+  <label class="chk"><input type="checkbox" class="dt" value="zip"><span>ZIP / RAR</span></label>
+ </div>
+ <div class="actions"><button class="btn big" id="go_docs">▶ فحص وتنزيل الكل</button><button class="btn sec big" id="scan_docs">🔍 فحص فقط واختيار الوثائق</button></div>
+ <p class="hint" style="margin:10px 0 0">يفحص كل الروابط الداخلية وينزّل الوثائق فقط في: مجلد المشروع ← وثائق ← القسم ← النوع.</p></div>
+<details class="card adv" open><summary><h3>⚙ إعدادات الفحص</h3></summary><div class="grid">
+ <label class="f">أقصى عدد صفحات للفحص<input type="number" id="d_max" value="300" min="1"></label>
+ <label class="f">عمق الزحف<input type="number" id="d_depth" value="4" min="0"></label>
+ <label class="f">أقصى حجم للملف (MB)<input type="number" id="d_mb" value="200"></label>
+ <label class="f">تنزيلات متزامنة<input type="number" id="d_workers" value="4" min="1" max="12"></label>
+ <label class="f">انتظار بين الصفحات (ثانية)<input type="number" id="d_delay" value="0.3" step="0.1" min="0"></label>
+ <label class="chk"><input type="checkbox" id="d_split" checked><span>📂 كل قسم في مجلد</span></label>
+ <label class="chk"><input type="checkbox" id="d_onlynew" checked><span>🆕 تنزيل الجديد فقط</span></label>
+ <label class="chk"><input type="checkbox" id="d_index" checked><span>🔎 فهرسة النصوص بعد التنزيل<small>للبحث داخل الوثائق</small></span></label>
+ <label class="chk"><input type="checkbox" id="d_ext" checked><span>وثائق مستضافة خارج الموقع</span></label>
+ <label class="chk"><input type="checkbox" id="d_head"><span>فحص روابط التنزيل المخفية<small>download.php?id=5</small></span></label>
+ <label class="chk"><input type="checkbox" id="d_subs" checked><span>تضمين النطاقات الفرعية</span></label>
+ <label class="chk"><input type="checkbox" id="d_insecure"><span>تجاهل أخطاء شهادة SSL</span></label>
+ <label class="chk"><input type="checkbox" id="d_human" checked><span>🛡 تحقق «أنا إنسان»<small>يفحص الصفحات بمتصفح التطبيق ويظهر لك عند صفحة التحقق</small></span></label>
+ <label class="chk"><input type="checkbox" id="d_smart" checked><span>🏷 تسمية ذكية<small>الملفات باسم عام مثل document.pdf تُسمّى بعنوانها من الصفحة</small></span></label>
+</div></details>
+
+</div>
+
+<!-- ============ تبويب الدفعة ============ -->
+<div id="t-batch" class="hide">
+<div class="card hero"><h3>📋 قائمة مواقع — تُعالج واحداً تلو الآخر، كل موقع في مجلد خاص</h3>
+ <textarea id="b_sites" style="min-height:200px" placeholder="رابط في كل سطر، ويمكن تسمية المجلد هكذا:&#10;https://site1.com&#10;مدونة الأخبار | https://site2.wordpress.com&#10;# السطر الذي يبدأ بـ # يتم تجاهله"></textarea>
+ <div class="row" style="margin-top:12px"><div class="seg">
+  <label><input type="radio" name="btask" value="pdf" checked><span>📄 تحويل كل موقع إلى PDF (الموقع كاملاً مرتب)</span></label>
+  <label><input type="radio" name="btask" value="docs"><span>📥 تنزيل وثائق كل موقع</span></label></div></div>
+ <p class="hint">تُستخدم الإعدادات الحالية في تبويب «تحويل إلى PDF» أو «تنزيل الوثائق». مع خيار «الجديد فقط» يمكنك تشغيل نفس القائمة كل فترة لجلب الجديد فقط.</p>
+ <button class="btn" id="go_batch">▶ ابدأ الدفعة</button>
+</div></div>
+
+<!-- ============ تبويب البحث عن كتاب ============ -->
+<div id="t-books" class="hide">
+<div class="card hero"><h3>📚 ابحث عن كتاب</h3>
+ <div class="grid" style="grid-template-columns:2fr 1fr 1fr auto">
+  <input type="search" id="k_q" placeholder="اسم الكتاب أو المؤلف...">
+  <select id="k_lang"><option value="">كل اللغات</option><option value="ar">عربي</option><option value="en">إنجليزي</option></select>
+  <select id="k_limit"><option value="20">20 لكل مصدر</option><option value="40" selected>40 لكل مصدر</option><option value="80">80 لكل مصدر</option></select>
+  <button class="btn" id="k_go">🔎 بحث</button></div>
+ <div class="sub">المصادر</div>
+ <div class="chips">
+  <label class="chk"><input type="checkbox" class="ks" value="archive" checked><span>Internet Archive<small>الأرشيف — عربي وأجنبي</small></span></label>
+  <label class="chk"><input type="checkbox" class="ks" value="hindawi" checked><span>مؤسسة هنداوي<small>كتب عربية مجانية</small></span></label>
+  <label class="chk"><input type="checkbox" class="ks" value="openlibrary" checked><span>Open Library</span></label>
+  <label class="chk"><input type="checkbox" class="ks" value="google" checked><span>Google Books<small>المجانية فقط</small></span></label>
+  <label class="chk"><input type="checkbox" class="ks" value="gutenberg" checked><span>Project Gutenberg</span></label>
+  <label class="chk" style="border-color:var(--warn)"><input type="checkbox" id="k_human" checked><span>🛡 التنزيل عبر المتصفح<small>«أنا إنسان» — للمواقع التي تطلب تحقق</small></span></label>
+  <span id="k_custom" class="row"></span>
+  <button class="btn sec sm" id="k_addbtn">➕ إضافة مكتبة / مصدر</button></div>
+ <div class="card hide" id="k_add" style="background:var(--card2);margin-top:12px">
+  <h3>➕ إضافة مكتبة أو مصدر</h3>
+  <div class="card" style="margin:0 0 12px;background:var(--card)"><b>🪄 إضافة ذكية</b><div class="hint">ضع رابط الموقع فقط، وسأفحصه وأستخرج رابط البحث ونمط روابط الكتب تلقائياً ثم أجربه</div>
+   <div class="row" style="margin-top:8px"><input type="text" id="ka_site" class="url" placeholder="https://example.com" style="flex:1;min-width:260px">
+   <input type="text" id="ka_dq" placeholder="كلمة تجربة (اختياري)" style="width:170px"><button class="btn sm" id="ka_detect">🪄 اكتشاف تلقائي</button></div>
+   <div id="ka_dout" class="hint" style="margin-top:8px"></div></div>
+  <div class="grid">
+   <label class="f">مصادر مقترحة<select id="ka_preset"><option value="">— اختر لتعبئة الحقول —</option></select></label>
+   <label class="f">اسم المكتبة<input type="text" id="ka_name" placeholder="مثال: مكتبة الجامعة"></label>
+   <label class="f" style="grid-column:span 2">رابط صفحة البحث — ضع <b>{q}</b> مكان كلمة البحث<input type="text" id="ka_url" style="direction:ltr" placeholder="https://example.com/search?q={q}"></label>
+   <label class="f">نمط روابط الكتب (اختياري)<input type="text" id="ka_pat" style="direction:ltr" placeholder="/book/   أو   re:/books/\d+"></label>
+   <label class="chk"><input type="checkbox" id="ka_browser"><span>يحتاج متصفح<small>للمواقع التي تعرض النتائج بـ JavaScript</small></span></label>
+   <label class="chk"><input type="checkbox" id="ka_human"><span>🛡 تحقق «أنا إنسان»<small>يفتح نافذة متصفح تجتاز فيها التحقق بنفسك مرة واحدة، ويحفظه للمرات القادمة</small></span></label>
+  </div>
+  <p class="hint">طريقة معرفة الرابط: ابحث في الموقع عن أي كلمة، انسخ رابط صفحة النتائج، واستبدل الكلمة بـ {q}. «نمط روابط الكتب» جزء ثابت في روابط صفحات الكتب في ذلك الموقع (مثل /book/)، وإن تركته فارغاً يأخذ الروابط التي عنوانها يحتوي كلمة البحث.</p>
+  <div class="row"><input type="text" id="ka_q" placeholder="كلمة للتجربة" style="width:200px"><button class="btn sec sm" id="ka_test">🧪 تجربة</button>
+   <button class="btn sm" id="ka_save">💾 حفظ</button><button class="btn sec sm" id="ka_cancel">إغلاق</button></div>
+  <div id="ka_out" class="hint" style="margin-top:8px"></div>
+  <div id="ka_list" style="margin-top:10px"></div>
+ </div>
+ <div class="hint" id="k_info" style="margin-top:8px">⬇ = تنزيل مباشر إلى مجلد «كتب» • 🔍 = استخراج روابط التحميل من صفحة الكتاب • 🔗 = فتح صفحة الكتاب (إذا كان التنزيل فيه عداد أو خطوات)</div>
+ <div id="k_res" style="margin-top:8px"></div>
+</div></div>
+
+<!-- ============ تبويب المشاريع والبحث ============ -->
+<div id="t-proj" class="hide">
+<div class="card hide"><h3>🔎 البحث داخل الوثائق والصفحات</h3>
+ <div class="grid" style="grid-template-columns:2fr 1fr auto">
+  <input type="search" id="s_q" placeholder="اكتب كلمة أو جملة للبحث...">
+  <select id="s_proj"><option value="">كل المشاريع</option></select>
+  <button class="btn" id="s_go">بحث</button></div>
+ <div class="hint" id="s_info" style="margin-top:8px">البحث يتجاهل التشكيل والهمزات (أ إ آ ا) والتاء المربوطة. الملفات المصورة (سكانر) لا تحتوي نصاً.</div>
+ <div id="s_res" style="max-height:520px;overflow:auto;margin-top:8px"></div>
+</div>
+<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h3 style="margin:0">📁 المشاريع</h3>
+ <div class="row"><button class="btn sec sm" id="p_refresh">↻ تحديث</button></div></div>
+ <div id="plist"></div></div>
+</div>
+
+<!-- ============ مكتبتي ============ -->
+<div id="t-lib" class="hide">
+<div class="card" id="lib_cont"><h3>⏯ متابعة القراءة</h3><div id="lib_recent" class="libgrid"></div></div>
+<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h3 style="margin:0">📖 كل الكتب والملفات</h3>
+ <div class="row"><input type="search" id="lib_q" placeholder="بحث بالاسم..." style="width:220px"><select id="lib_proj" style="width:auto"><option value="">كل المشاريع</option></select>
+ <select id="lib_type" style="width:auto"><option value="">كل الأنواع</option><option>pdf</option><option>epub</option><option>html</option><option>txt</option></select>
+ <label class="chk" style="padding:6px 10px"><input type="checkbox" id="lib_pages"><span>صفحات المقالات المفردة</span></label></div></div>
+ <div id="lib_all" class="libgrid"></div></div></div>
+
+<!-- ============ ملفات المشروع والأدوات ============ -->
+<div class="card hide" id="pfiles">
+ <div class="row" style="justify-content:space-between"><h3 style="margin:0" id="pf_title">🗂 الملفات</h3><button class="btn sec sm" onclick="hideCard('pfiles')">✖ إغلاق</button></div>
+ <div class="grid hide" style="margin:12px 0">
+  <div class="card" style="margin:0;background:var(--card2)"><b>🔤 OCR للملفات المصوّرة</b><div class="hint">يحوّل الصور إلى نص قابل للبحث والنسخ</div><div id="tl_tess" class="toolst"></div>
+   <div class="row" style="margin-top:8px"><select id="ocr_lang" style="width:auto"><option value="ara+eng">عربي + إنجليزي</option><option value="ara">عربي</option><option value="eng">إنجليزي</option><option value="ara+fra">عربي + فرنسي</option></select>
+   <select id="ocr_dpi" style="width:auto"><option value="200">سريع 200</option><option value="250" selected>متوازن 250</option><option value="300">دقيق 300</option></select>
+   <button class="btn sm" onclick="toolJob('ocr')">▶ كل المصوّر</button></div></div>
+  <div class="card" style="margin:0;background:var(--card2)"><b>🗜 ضغط PDF</b><div class="hint">نسخة مضغوطة بجانب الأصل</div><div id="tl_gs" class="toolst"></div>
+   <div class="row" style="margin-top:8px"><select id="cmp_level" style="width:auto"><option value="light">خفيف</option><option value="medium" selected>متوسط</option><option value="strong">قوي</option></select>
+   <span class="hint">أكبر من</span><input type="number" id="cmp_min" value="5" style="width:60px"><span class="hint">MB</span><button class="btn sm" onclick="toolJob('compress')">▶ ضغط</button></div></div>
+  <div class="card" style="margin:0;background:var(--card2)"><b>📱 EPUB و 🔁 المكرر</b><div class="hint">كتاب إلكتروني من مقالات المشروع • كشف الملفات المكررة</div>
+   <div class="row" style="margin-top:8px"><button class="btn sm" onclick="toolJob('epub')">📱 إنشاء EPUB</button><button class="btn sec sm" onclick="toolJob('dups')">🔁 كشف المكرر</button>
+   <button class="btn sec sm" onclick="toolJob('smartname')" title="تسمية الوثائق ذات الأسماء العامة مثل document (3).pdf بعناوينها الحقيقية">🏷 تسمية ذكية</button>
+   <button class="btn sec sm" onclick="toolJob('renumber')" title="إعادة تسمية الملفات حسب رقم الحلقة في العنوان وإعادة بناء الكتاب">🔢 إعادة الترقيم</button></div></div>
+ </div>
+ <div class="mergebar">
+  <div class="row" style="justify-content:space-between"><b>📚 دمج ملفات PDF في ملف واحد</b><span class="pill" id="mg_cnt">لم تحدد شيئاً</span></div>
+  <div class="row" style="margin-top:10px">
+   <button class="btn sec sm" id="mg_all">☑ تحديد كل PDF</button><button class="btn sec sm" id="mg_none">☐ إلغاء التحديد</button>
+   <select id="mg_order" style="width:auto"><option value="name">الترتيب: بالاسم</option><option value="sel">الترتيب: حسب التحديد</option><option value="old">الترتيب: الأقدم أولاً</option><option value="new">الترتيب: الأحدث أولاً</option></select>
+   <input type="text" id="mg_name" placeholder="اسم الملف الناتج" style="width:220px">
+   <label class="chk" style="padding:6px 10px"><input type="checkbox" id="mg_toc" checked><span>فهرس</span></label>
+   <select id="mg_num" style="width:auto"><option value="dash">ترقيم - 1 -</option><option value="n">ترقيم 1</option><option value="of">ترقيم 1 / 50</option><option value="none">بدون ترقيم</option></select>
+   <button class="btn sm" id="mg_go">📚 دمج المحدد</button></div></div>
+ <div class="row" style="margin:10px 0 8px"><input type="search" id="pf_q" placeholder="تصفية..." style="width:240px"><label class="chk" style="padding:6px 10px"><input type="checkbox" id="pf_pages"><span>إظهار صفحات المقالات</span></label><span class="hint" id="pf_cnt"></span></div>
+ <div class="plist" id="pf_list" style="max-height:480px"></div>
+</div>
+
+<!-- ============ المكرر ============ -->
+<div class="card hide" id="dupcard">
+ <div class="row" style="justify-content:space-between"><h3 style="margin:0">🔁 الملفات المكررة</h3><span class="hint" id="dup_info"></span></div>
+ <p class="hint">المحدد سيُنقل إلى مجلد «مكرر - للحذف» داخل مشروعه (لا يُحذف نهائياً). الأكبر حجماً غير محدد افتراضياً ليبقى.</p>
+ <div class="plist" id="dup_list" style="max-height:480px"></div>
+ <div class="row" style="margin-top:12px"><button class="btn" id="dup_go">📦 نقل المحدد إلى مجلد المكرر</button><button class="btn sec" onclick="hideCard('dupcard')">إغلاق</button></div>
+</div>
+
+<!-- ============ المعاينة والاختيار ============ -->
+<div class="card hide" id="pick">
+ <div class="row" style="justify-content:space-between"><h3 style="margin:0" id="pk_title">اختر</h3><span class="hint" id="pk_cnt"></span></div>
+ <div class="row" style="margin:10px 0">
+  <input type="search" id="pk_filter" placeholder="تصفية بالعنوان أو الرابط..." style="flex:1;min-width:200px">
+  <select id="pk_sec" style="width:auto;min-width:160px"><option value="">كل الأقسام</option></select>
+  <button class="btn sec sm" id="pk_all">☑ تحديد الكل</button><button class="btn sec sm" id="pk_none">☐ إلغاء تحديد الكل</button>
+  <button class="btn sec sm" id="pk_secsel">📂 تحديد القسم فقط</button><button class="btn sec sm" id="pk_new">🆕 الجديد فقط</button></div>
+ <div class="grid" style="grid-template-columns:2fr 1fr 1fr;margin-bottom:10px">
+  <label class="f">📁 اسم المجلد الذي سيُحفظ فيه المحدد<input type="text" id="pk_folder" placeholder="اسم المجلد"></label>
+  <label class="chk"><input type="checkbox" id="pk_html" checked><span>📃 صفحة واحدة لكل المقالات<small>ملف HTML بفهرس، يعمل بدون إنترنت</small></span></label></div>
+ <div class="plist" id="pk_list"></div>
+ <div class="row" style="margin-top:12px"><button class="btn" id="pk_go">▶ تحويل المحدد</button><button class="btn sec" id="pk_close">إغلاق</button></div>
+</div>
+
+<!-- ============ التقدم والنتائج ============ -->
+<div class="card" id="prog" style="display:none">
+ <div class="row" style="justify-content:space-between"><h3 style="margin:0">التقدم <span class="st" id="st">—</span> <span class="hint" id="pj"></span></h3>
+  <div class="row"><button class="btn warn sm" id="pause">⏸ إيقاف مؤقت</button><button class="btn red sm" id="stop">⏹ إيقاف</button>
+  <button class="btn sec sm" id="clear">🧹 مسح السجل</button><button class="btn sec sm" id="openf">📂 فتح المجلد</button><button class="btn sec sm" onclick="window.Android&&Android.showBrowser()">🌐 المتصفح</button><a class="btn sec sm" id="zip" href="#">🗜 ZIP</a></div></div>
+ <div class="bar"><i id="barf"></i></div>
+ <div class="row" style="justify-content:space-between"><div class="hint" id="cnt"></div><div class="stats" id="stats"></div></div>
+ <div class="main" id="mainf"></div>
+ <div class="grid" style="grid-template-columns:1fr 1fr">
+  <div><div class="hint" style="margin-bottom:6px">السجل</div><div class="log" id="log"></div></div>
+  <div><div class="hint" style="margin-bottom:6px">الملفات (<span id="fc">0</span>)</div><div class="files card" style="padding:0;margin:0" id="files"></div></div>
+ </div>
+</div>
+</main></div>
+<script>
+// جسر أندرويد: نداءات /api/ تذهب للتطبيق بدل الخادم
+const __cb={}; let __n=0;
+function __apiDone(id,txt){const f=__cb[id]; delete __cb[id]; if(f)f(txt);}
+const __origFetch=window.fetch.bind(window);
+window.fetch=(url,opt={})=>{ if(typeof url==='string'&&url.startsWith('/api/')&&window.Android){
+  return new Promise(res=>{const id=++__n; __cb[id]=res; Android.api(id,(opt.method||'GET'),url,typeof opt.body==='string'?opt.body:'');})
+   .then(t=>({ok:true,status:200,json:async()=>JSON.parse(t),text:async()=>t})); }
+ return __origFetch(url,opt); };
+window.__shared=u=>{document.querySelector('.tab[data-t=pdf]').click(); document.getElementById('p_url').value=u; document.getElementById('p_url').dispatchEvent(new Event('change'));};
+const $=id=>document.getElementById(id); let JOB=null,timer=null,PICKED={},PICK=null;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let CURTAB='pdf'; const JOBTAB={};
+const PT={pdf:'حوّل صفحات أي موقع إلى PDF نظيف ومرقّم — كل موقع في مجلد، وكل قسم في مجلد',
+ docs:'افحص موقعاً كاملاً ونزّل وثائقه فقط (PDF و Word وغيرها) بأسمائها الحقيقية',
+ batch:'عالج مجموعة مواقع واحداً تلو الآخر بالإعدادات الحالية',
+ books:'ابحث عن كتاب في المكتبات المجانية والمكتبات التي تضيفها',
+ proj:'مشاريعك: الملفات، دمج PDF، المشاركة، الحذف، وتحديث الجديد',
+ lib:'كل كتبك وملفاتك في مكان واحد — تابع القراءة من حيث توقفت'};
+function setTitle(){const t=document.querySelector('.tab[data-t='+CURTAB+']'); $('pt_h').textContent=t?t.textContent:''; $('pt_p').textContent=PT[CURTAB]||'';}
+setTimeout(setTitle,0);
+function showCard(id){const e=$(id); e.dataset.tab=CURTAB; e.dataset.open='1'; e.classList.remove('hide');}
+function hideCard(id){const e=$(id); e.dataset.open='0'; e.classList.add('hide');}
+function syncCards(){['pick','pfiles','dupcard'].forEach(id=>{const e=$(id); e.classList.toggle('hide',!(e.dataset.open==='1'&&e.dataset.tab===CURTAB));});
+ const id=JOBTAB[CURTAB]; clearInterval(timer);
+ if(id){JOB=id; $('prog').style.display='block'; $('zip').href='/api/job/'+JOB+'/zip'; timer=setInterval(poll,1200); poll();} else {JOB=null; $('prog').style.display='none';}}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');
+ CURTAB=t.dataset.t; setTitle(); ['pdf','docs','batch','books','proj','lib'].forEach(k=>$('t-'+k).classList.toggle('hide',t.dataset.t!=k));
+ syncCards(); if(t.dataset.t=='proj')loadProjects(); if(t.dataset.t=='lib')loadLib();});
+function openTab(k){document.querySelector('.tab[data-t='+k+']')?.click();}
+if(location.hash=='#lib')setTimeout(()=>openTab('lib'),100);
+function modeUI(){const m=document.querySelector('input[name=mode]:checked').value;
+ $('p_url').classList.toggle('hide',m=='list');$('p_list').classList.toggle('hide',m!='list');
+ document.querySelector('.crawlopt').classList.toggle('hide',m=='single'||m=='list');
+ document.querySelectorAll('.onlysite').forEach(e=>e.classList.toggle('hide',m!='site'));
+ document.querySelectorAll('.onlycrawl').forEach(e=>e.classList.toggle('hide',m!='crawl'));
+ $('disc_pdf').classList.toggle('hide',m!='site'&&m!='crawl');}
+document.querySelectorAll('input[name=mode]').forEach(r=>r.onchange=modeUI); modeUI();
+const C=id=>$(id).checked, V=id=>$(id).value;
+// إذا تغيّر الموقع إلى نطاق آخر يُمسح اسم المشروع القديم حتى لا تُحفظ الملفات في مجلد الموقع السابق
+const hostOf=u=>{try{return new URL(/^https?:/.test(u)?u:'https://'+u).hostname.replace(/^www\./,'');}catch(e){return '';}};
+[['p_url','p_proj'],['d_url','d_proj']].forEach(([u,pj])=>{
+ $(pj).addEventListener('input',()=>{$(pj).dataset.forHost=hostOf(V(u));});
+ $(u).addEventListener('change',()=>{const h=hostOf(V(u)); if(V(pj).trim()&&$(pj).dataset.forHost&&$(pj).dataset.forHost!==h){$(pj).value='';}
+  if(!V(pj).trim())$(pj).placeholder='اسم المشروع / المجلد (اختياري — سيكون: '+(h||'اسم الموقع')+')';});});
+function pdfParams(){return {mode:document.querySelector('input[name=mode]:checked').value,url:V('p_url').trim(),url_list:V('p_list'),project:V('p_proj').trim(),
+ max_pages:+V('p_max'),depth:+V('p_depth'),include:V('p_inc'),exclude:V('p_exc'),order:V('p_order'),with_pages:C('p_withpages'),
+ same_path:C('p_samepath'),subdomains:C('p_subs'),split_sections:C('p_split'),section_books:false,epub:C('p_epub'),only_new:C('p_onlynew'),headed:C('p_headed'),
+ ads:C('p_ads'),chrome:C('p_chrome'),popups:C('p_popups'),reader:C('p_reader'),noimg:C('p_noimg'),background:C('p_bg'),custom:V('p_custom'),
+ margin:V('p_margin'),paper:V('p_paper'),landscape:!!V('p_land'),scale:+V('p_scale'),media:V('p_media'),num_format:V('p_numfmt'),num_pos:V('p_numpos'),
+ num_start:+V('p_numstart'),merge:false,toc:true,number_files:C('p_numfiles'),num_from_title:C('p_numtitle'),date_in_name:C('p_datename'),number_each:C('p_numeach'),
+ book_title:V('p_title').trim(),delay:+V('p_delay')};}
+function docsParams(){return {url:V('d_url').trim(),project:V('d_proj').trim(),types:[...document.querySelectorAll('.dt:checked')].map(x=>x.value),
+ max_pages:+V('d_max'),depth:+V('d_depth'),max_mb:+V('d_mb'),workers:+V('d_workers'),delay:+V('d_delay'),split_sections:C('d_split'),
+ only_new:C('d_onlynew'),index_after:C('d_index'),external_docs:C('d_ext'),head_check:C('d_head'),subdomains:C('d_subs'),insecure:C('d_insecure'),human:C('d_human'),smart_names:C('d_smart')};}
+async function start(kind,body){
+ const prev=JOBTAB[CURTAB];
+ if(prev){try{const pj=await (await fetch('/api/job/'+prev)).json();
+  if(pj.status=='running'||pj.status=='paused'){
+   if(!confirm(`يوجد عمل جارٍ في هذا التبويب على «${pj.project}».\nإيقافه وبدء العمل الجديد؟`))return;
+   await fetch('/api/job/'+prev+'/stop',{method:'POST'});}}catch(e){}}
+ const r=await fetch('/api/start/'+kind,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ const j=await r.json(); if(j.error){alert(j.error);return} JOB=j.id; JOBTAB[CURTAB]=j.id; $('prog').style.display='block'; $('mainf').style.display='none';
+ $('log').textContent=''; $('files').innerHTML=''; $('fc').textContent='0'; $('stats').innerHTML='';
+ $('zip').href='/api/job/'+JOB+'/zip'; clearInterval(timer); timer=setInterval(poll,1200); poll(); $('prog').scrollIntoView({behavior:'smooth'});}
+$('go_pdf').onclick=()=>{const p=pdfParams(); if(p.mode!='list'&&!p.url)return alert('أدخل رابط الموقع'); if(p.mode=='list'&&!p.url_list.trim())return alert('أدخل الروابط'); start('pdf',p);};
+$('disc_pdf').onclick=()=>{const p=pdfParams(); if(!p.url)return alert('أدخل رابط الموقع'); hideCard('pick'); start('discover',p);};
+$('go_docs').onclick=()=>{const p=docsParams(); if(!p.url)return alert('أدخل رابط الموقع'); if(!p.types.length)return alert('اختر نوعاً'); start('docs',p);};
+$('scan_docs').onclick=()=>{const p=docsParams(); if(!p.url)return alert('أدخل رابط الموقع'); p.scan_only=true; hideCard('pick'); start('docs',p);};
+$('go_batch').onclick=()=>{if(!V('b_sites').trim())return alert('أدخل المواقع');
+ start('batch',{sites:V('b_sites'),task:document.querySelector('input[name=btask]:checked').value,pdf:pdfParams(),docs:docsParams()});};
+$('stop').onclick=()=>JOB&&fetch('/api/job/'+JOB+'/stop',{method:'POST'}).then(poll);
+$('pause').onclick=()=>JOB&&fetch('/api/job/'+JOB+'/pause',{method:'POST'}).then(poll);
+$('clear').onclick=()=>JOB&&fetch('/api/job/'+JOB+'/clear',{method:'POST'}).then(()=>{$('log').textContent='';});
+$('openf').onclick=()=>JOB&&fetch('/api/job/'+JOB+'/open',{method:'POST'});
+function hsize(n){n=+n||0;const u=['B','KB','MB','GB'];let i=0;while(n>=1024&&i<3){n/=1024;i++;}return (i?n.toFixed(1):n.toFixed(0))+' '+u[i];}
+function hms(t){t=Math.max(0,Math.round(+t||0));const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0');}
+const ST={running:'جارٍ العمل',done:'اكتمل',error:'خطأ',stopped:'أُوقف',paused:'متوقف مؤقتاً'};
+async function poll(){if(!JOB)return; const myJob=JOB; const j=await (await fetch('/api/job/'+JOB)).json(); if(j.error||myJob!==JOB)return;
+ $('st').textContent=ST[j.status]||j.status; $('st').className='st '+j.status; $('pj').textContent=j.project?('📁 '+j.project):'';
+ $('pause').textContent=j.status=='paused'?'▶ استئناف':'⏸ إيقاف مؤقت'; const live=j.status=='running'||j.status=='paused';
+ $('pause').disabled=$('stop').disabled=!live;
+ const S=j.stats||{}; const pct=S.bytes_total?Math.min(100,S.bytes/S.bytes_total*100):(j.total?Math.min(100,j.done/j.total*100):0);
+ $('barf').style.width=(j.status=='done'?100:pct)+'%';
+ const unit={pdf:'صفحة',docs:'وثيقة',batch:'موقع',mergedocs:'وثيقة',index:'ملف',discover:'صفحة',ocr:'صفحة',compress:'ملف',epub:'مقال',dups:'ملف'}[j.kind]||'';
+ const st=[];
+ if(S.speed>0||S.bytes>0) st.push(`⚡ السرعة <b dir="ltr">${hsize(S.speed)}/s</b>`);
+ if(S.bytes>0) st.push(`${j.kind=='compress'?'💾 الموفَّر':'⬇ المحمّل'} <b dir="ltr">${hsize(S.bytes)}${S.bytes_total?' / '+hsize(S.bytes_total):''}</b>`);
+ if(S.rate>0&&j.kind!='bookdl') st.push(`📊 المعدل <b>${S.rate} ${unit}/دقيقة</b>`);
+ if(pct>0&&live) st.push(`📈 <b>${pct.toFixed(1)}%</b>`);
+ st.push(`⏱ المدة <b dir="ltr">${hms(S.elapsed)}</b>`);
+ if(live) st.push(j.status=='paused'?'⏸ <b>متوقف</b>':`⏳ المتبقي <b dir="ltr">${S.eta!=null?'~'+hms(S.eta):'...'}</b>`);
+ if(live&&S.eta!=null){const t=new Date(Date.now()+S.eta*1000); st.push(`🏁 الانتهاء <b>${t.toLocaleTimeString('ar-SY',{hour:'2-digit',minute:'2-digit'})}</b>`);}
+ $('stats').innerHTML=st.map(x=>`<span>${x}</span>`).join('');
+ $('cnt').textContent=({pdf:'صفحات جديدة',docs:'وثائق',discover:'صفحات مكتشفة',batch:'مواقع',mergedocs:'وثائق',index:'ملفات',bookdl:'كتاب',ocr:'صفحات OCR',compress:'ملفات',epub:'مقالات',dups:'ملفات مفحوصة'}[j.kind]||'')+`: ${j.done} / ${j.total}`;
+ const L=$('log'),atB=L.scrollTop+L.clientHeight>=L.scrollHeight-20; L.textContent=j.logs.join('\n'); if(atB)L.scrollTop=L.scrollHeight;
+ $('fc').textContent=j.nfiles;
+ $('files').innerHTML=j.files.slice().reverse().map(f=>`<div class="fi"><a href="${f.url}" target="_blank" title="${esc(f.src)}">📄 ${esc(f.name)}</a><small>${f.size}</small></div>`).join('');
+ if(!j.main)$('mainf').style.display='none';
+ if(j.main){$('mainf').style.display='block';$('mainf').innerHTML=`⭐ <a href="${j.main.url}" target="_blank">${esc(j.main.name)}</a> — <a href="${j.main.url}?dl=1">تنزيل</a>`;}
+ if(!live){clearInterval(timer); if(j.found&&j.found.length&&!PICKED[j.id]){PICKED[j.id]=1; j.kind=='dups'?showDups(j):showPick(j);}
+  else if(j.kind=='dups'&&!PICKED[j.id]&&j.status=='done'){PICKED[j.id]=1; alert('لا توجد ملفات مكررة ✅');}
+  if(CURPF&&['ocr','compress','epub'].includes(j.kind))openFiles(CURPF,true);}}
+// ---------- المعاينة
+function showPick(j){const isDocs=j.kind=='docs'; PICK={kind:isDocs?'docs':'pdf',project:j.project,items:j.found.map((x,i)=>({...x,i,sel:!x.exists}))};
+ $('pk_title').textContent=isDocs?'📥 اختر الوثائق للتنزيل':'📄 اختر المقالات للتحويل'; $('pk_go').textContent=isDocs?'▶ تنزيل المحدد':'▶ تحويل المحدد';
+ const secs=[...new Set(PICK.items.map(x=>x.section||'عام'))].sort();
+ $('pk_sec').innerHTML='<option value="">كل الأقسام ('+secs.length+')</option>'+secs.map(s=>`<option>${esc(s)}</option>`).join('');
+ $('pk_filter').value=''; $('pk_folder').value=j.project; PICK.folderEdited=false;
+ $('pk_html').parentElement.classList.toggle('hide',isDocs); renderPick(); showCard('pick'); $('pick').scrollIntoView({behavior:'smooth'});}
+function visible(){const f=V('pk_filter').trim().toLowerCase(), s=V('pk_sec');
+ return PICK.items.filter(x=>(!s||(x.section||'عام')==s)&&(!f||(x.title+' '+x.url).toLowerCase().includes(f)));}
+function renderPick(){const vis=visible();
+ $('pk_list').innerHTML=vis.map(x=>`<label class="pi"><input type="checkbox" data-i="${x.i}" ${x.sel?'checked':''}>
+  <span class="d">${esc(x.date||x.ext||'')}</span><span class="s" title="${esc(x.section)}">${esc(x.section||'')}</span>
+  <span class="t">${esc(x.title||decodeURIComponent(x.url.replace(/^https?:\/\/[^/]+/,'')))}<small>${esc(x.url)}</small></span>${x.exists?'<span class="tag">موجود</span>':'<span></span>'}</label>`).join('');
+ $('pk_list').querySelectorAll('input').forEach(c=>c.onchange=()=>{PICK.items[+c.dataset.i].sel=c.checked;cnt();}); cnt();}
+function cnt(){const n=PICK.items.filter(x=>x.sel).length; $('pk_cnt').textContent=`المحدد: ${n} من ${PICK.items.length}`;}
+$('pk_filter').oninput=renderPick;
+$('pk_sec').onchange=()=>{const s=V('pk_sec'); if(!PICK.folderEdited)$('pk_folder').value=s?(PICK.project+' - '+s):PICK.project; renderPick();};
+$('pk_all').onclick=()=>{PICK.items.forEach(x=>x.sel=true);renderPick();};
+$('pk_none').onclick=()=>{PICK.items.forEach(x=>x.sel=false);renderPick();};
+$('pk_secsel').onclick=()=>{const s=V('pk_sec'); if(!s)return alert('اختر القسم أولاً من القائمة');
+ PICK.items.forEach(x=>x.sel=((x.section||'عام')==s)); renderPick();};
+$('pk_folder').oninput=()=>{PICK.folderEdited=true;};
+$('pk_new').onclick=()=>{PICK.items.forEach(x=>x.sel=!x.exists);renderPick();};
+$('pk_close').onclick=()=>hideCard('pick');
+$('pk_go').onclick=()=>{const sel=PICK.items.filter(x=>x.sel); if(!sel.length)return alert('لم تحدد شيئاً');
+ let folder=V('pk_folder').trim(); if(!folder){folder=prompt('اسم المجلد:',PICK.project); if(!folder)return;} PICK.project=folder;
+ if(PICK.kind=='pdf'){const p=pdfParams(); p.project=PICK.project; p.mode='list'; p.only_new=true; p.html_page=C('pk_html'); p.merge=false;
+  p.items=sel.map(x=>({url:x.url,title:x.title,date:x.date,section:x.section})); start('pdf',p);}
+ else{const p=docsParams(); p.project=PICK.project; p.only_new=true; p.urls=sel.map(x=>({url:x.url,src:x.src,hint:x.title?{text:x.title}:null})); start('docs',p);}
+ hideCard('pick');};
+// ---------- المشاريع والبحث
+async function loadProjects(){const ps=await (await fetch('/api/projects')).json();
+ const cur=V('s_proj'); $('s_proj').innerHTML='<option value="">كل المشاريع</option>'+ps.map(p=>`<option ${p.name==cur?'selected':''}>${esc(p.name)}</option>`).join('');
+ $('plist').innerHTML=ps.length?ps.map(p=>`<div class="proj"><div><b>📁 ${esc(p.name)}</b> <span class="hint" style="direction:ltr">${esc(p.site)}</span>
+  <div class="m"><span>📄 ${p.pages} صفحة</span><span>📥 ${p.docs} وثيقة</span><span>💾 ${p.size}</span><span>🕒 ${p.updated}</span></div>
+  <div class="row" style="margin-top:8px">${p.book?`<a class="btn sm" href="${p.book}" target="_blank">📖 الكتاب الكامل</a>`:''}${p.mdocs?`<a class="btn sm" href="${p.mdocs}" target="_blank">📚 الوثائق المدمجة</a>`:''}</div></div>
+  <div class="row" style="align-content:flex-start;justify-content:flex-end">
+  <button class="btn sec sm" onclick="pAct('${esc(p.name)}','open')">📂 فتح</button>
+  <button class="btn red sm" onclick="delProject('${esc(p.name)}')">🗑 حذف المشروع</button>
+  <a class="btn sec sm" href="/api/project/${encodeURIComponent(p.name)}/zip">🗜 ZIP</a>
+
+  <button class="btn sm" onclick="openFiles('${esc(p.name)}')">🗂 الملفات والأدوات</button>
+  ${p.site?`<button class="btn sec sm" onclick="pUpd('${esc(p.name)}','${esc(p.site)}')">🆕 تحديث الجديد</button>`:''}</div></div>`).join(''):'<div class="hint">لا توجد مشاريع بعد.</div>';}
+async function delProject(n){if(!confirm(`حذف المشروع «${n}» وكل ملفاته نهائياً؟`))return;
+ const t=prompt('للتأكيد اكتب اسم المشروع كما هو:'); if(t===null)return; if(t.trim()!==n)return alert('الاسم غير مطابق — لم يُحذف شيء');
+ const r=await (await fetch('/api/project/'+encodeURIComponent(n),{method:'DELETE'})).json();
+ if(r.error)return alert(r.error); if(CURPF==n){hideCard('pfiles');CURPF=null;} loadProjects();}
+async function delFile(i){const x=PF[i]; if(!confirm(`حذف «${x.name}» نهائياً؟`))return;
+ const r=await (await fetch('/api/project/'+encodeURIComponent(CURPF)+'/file?rel='+encodeURIComponent(x.rel),{method:'DELETE'})).json();
+ if(r.error)return alert(r.error); openFiles(CURPF,true);}
+function pAct(n,a){fetch('/api/project/'+encodeURIComponent(n)+'/'+a,{method:'POST'});}
+function pJob(kind,n){const p=pdfParams(); start(kind,{project:n,num_format:p.num_format,num_pos:p.num_pos,toc:true,paper:p.paper});}
+function pUpd(n,site){const p=pdfParams(); p.project=n; p.url=site; p.mode='site'; p.only_new=true; start('pdf',p);}
+$('p_refresh').onclick=loadProjects;
+async function doSearch(){const q=V('s_q').trim(); if(q.length<2)return; $('s_info').textContent='جارٍ البحث...';
+ const r=await (await fetch('/api/search?q='+encodeURIComponent(q)+'&project='+encodeURIComponent(V('s_proj')))).json();
+ $('s_info').textContent=`${r.results.length} نتيجة${r.results.length>=400?' (أول 400)':''} — ${r.ms} ms`;
+ $('s_res').innerHTML=r.results.map(x=>`<div class="res"><div class="h"><a href="${readable(x.file.split('.').pop().toLowerCase())?readUrl(x.project,x.rel,x.page):x.url}" target="_blank">📄 ${esc(x.file)}${x.page?` — صفحة ${x.page}`:''}</a>
+  <span class="hint">📁 ${esc(x.project)} • ${x.count} مرة</span></div><div class="sn">${x.snip}</div></div>`).join('')||'<div class="hint" style="padding:10px">لا نتائج. تأكد أن المشروع مفهرس (زر «فهرسة للبحث»).</div>';}
+$('s_go').onclick=doSearch;
+// ---------- ملفات المشروع والأدوات
+let CURPF=null, PF=[];
+const readable=e=>['pdf','epub','html','htm','txt'].includes(e);
+const readUrl=(p,rel,page)=>'/proj/'+encodeURIComponent(p)+'/'+rel.split('/').map(encodeURIComponent).join('/');
+async function openFiles(name,keep){if(CURPF!==name){MSEL=[];} CURPF=name; PF=await (await fetch('/api/project/'+encodeURIComponent(name)+'/files'+(C('pf_pages')?'?pages=1':''))).json();
+ toolStatus(); $('pf_title').textContent='🗂 ملفات وأدوات: '+name; if(!V('mg_name'))$('mg_name').value=name+' - دمج'; mgCount(); showCard('pfiles'); renderFiles(); if(!keep)$('pfiles').scrollIntoView({behavior:'smooth'});}
+function renderFiles(){const f=V('pf_q').trim().toLowerCase(); const L=PF.filter(x=>!f||x.rel.toLowerCase().includes(f));
+ $('pf_cnt').textContent=`${L.length} ملف`;
+ $('pf_list').innerHTML=L.map(x=>{const i=PF.indexOf(x); return `<div class="pfr${MSEL.includes(x.rel)?' sel':''}"><div>${x.ext=='pdf'?`<input type="checkbox" class="mgc" data-rel="${esc(x.rel)}" ${MSEL.includes(x.rel)?'checked':''}> `:'<span style="display:inline-block;width:20px"></span>'}<span class="ic">${x.ext}</span> <a href="${x.url}" target="_blank" style="color:var(--txt);text-decoration:none">${esc(x.name)}</a>
+  ${x.scanned?'<span class="tag" style="background:#4a3510;color:#f1c470">مصوّر</span>':''}${x.has_ocr?'<span class="tag">له OCR</span>':''}${x.has_comp?'<span class="tag">له نسخة مضغوطة</span>':''}
+  <br><small>${esc(x.dir)} • ${x.size}</small></div><div class="row">
+  ${readable(x.ext)?`<a class="btn sm" href="${readUrl(CURPF,x.rel)}" target="_blank">📖 قراءة</a>`:''}
+<button class="btn red sm" onclick="delFile(${i})" title="حذف">🗑</button></div></div>`;}).join('')||'<div class="hint" style="padding:10px">لا ملفات</div>';}
+async function toolStatus(){try{const t=await (await fetch('/api/tools/status')).json();
+ $('tl_tess').innerHTML=t.tesseract?`<span class="okk">✔ Tesseract مثبت${t.ara?' (مع العربية)':' — العربية تُنزَّل تلقائياً'}</span>`
+  :`<span class="no">✖ Tesseract غير مثبت</span>${t.windows?'<button class="btn warn sm" onclick="installTool(\'tesseract\')">⬇ تثبيت تلقائياً</button>':''}`;
+ $('tl_gs').innerHTML=t.gs?'<span class="okk">✔ Ghostscript مثبت — ضغط أقوى</span>'
+  :`<span class="no">Ghostscript غير مثبت (اختياري)</span>${t.windows?'<button class="btn sec sm" onclick="installTool(\'gs\')">⬇ تثبيت</button>':''}`;}catch(e){}}
+function installTool(w){if(!confirm(w=='tesseract'?'تثبيت برنامج Tesseract (قارئ النصوص من الصور)؟ قد يطلب ويندوز الموافقة.':'تثبيت Ghostscript لضغط أقوى؟'))return;
+ start('install',{project:CURPF||'_tools',what:w}); const t=setInterval(async()=>{const j=await (await fetch('/api/job/'+JOB)).json(); if(j.status!='running'){clearInterval(t); toolStatus();}},3000);}
+let MSEL=[];
+function mgCount(){const n=MSEL.length; $('mg_cnt').textContent=n?`المحدد: ${n} ملف`:'لم تحدد شيئاً'; }
+$('pf_list').addEventListener('change',e=>{const c=e.target; if(!c.classList.contains('mgc'))return; const r=c.dataset.rel;
+ if(c.checked){if(!MSEL.includes(r))MSEL.push(r);} else MSEL=MSEL.filter(x=>x!==r); c.closest('.pfr').classList.toggle('sel',c.checked); mgCount();});
+$('mg_all').onclick=()=>{const f=V('pf_q').trim().toLowerCase(); PF.filter(x=>x.ext=='pdf'&&!/( - دمج| - كامل|مدمجة| - مضغوط| - OCR)( \(\d+\))?\.pdf$/.test(x.name)&&(!f||x.rel.toLowerCase().includes(f))).forEach(x=>{if(!MSEL.includes(x.rel))MSEL.push(x.rel);}); renderFiles(); mgCount();};
+$('mg_none').onclick=()=>{MSEL=[]; renderFiles(); mgCount();};
+$('mg_go').onclick=()=>{if(MSEL.length<2)return alert('حدد ملفين على الأقل');
+ const by=Object.fromEntries(PF.map(x=>[x.rel,x])); let L=MSEL.filter(r=>by[r]);
+ const o=V('mg_order'); if(o=='name')L.sort((a,b)=>a.localeCompare(b,'ar',{numeric:true})); if(o=='old')L.sort((a,b)=>by[a].mtime-by[b].mtime); if(o=='new')L.sort((a,b)=>by[b].mtime-by[a].mtime);
+ start('mergesel',{project:CURPF,files:L,out_name:V('mg_name').trim()||(CURPF+' - دمج'),toc:C('mg_toc'),num_format:V('mg_num'),num_pos:'bottom-center',paper:'A4'});};
+$('pf_q').oninput=renderFiles; $('pf_pages').onchange=()=>CURPF&&openFiles(CURPF,true);
+function toolJob(kind){if(!CURPF)return; const b={project:CURPF};
+ if(kind=='ocr'){b.lang=V('ocr_lang');b.dpi=+V('ocr_dpi');} if(kind=='compress'){b.level=V('cmp_level');b.min_mb=+V('cmp_min');}
+ if(kind=='dups')b.pages=false;
+ if(kind=='renumber'){if(!confirm('إعادة تسمية ملفات المقالات حسب رقم الحلقة في عناوينها، ثم إعادة بناء الكتاب؟'))return; Object.assign(b,pdfParams(),{project:CURPF});}
+ start(kind,b);}
+function fileJob(kind,i){const x=PF[i]; const b={project:CURPF,files:[x.rel]};
+ if(kind=='ocr'){b.lang=V('ocr_lang');b.dpi=+V('ocr_dpi');} if(kind=='compress')b.level=V('cmp_level'); start(kind,b);}
+// ---------- المكرر
+let DUPS=[];
+function showDups(j){DUPS=j.found; const waste=DUPS.reduce((a,g)=>a+g.files.slice(1).reduce((b,f)=>b+f.bytes,0),0);
+ $('dup_info').textContent=`${DUPS.length} مجموعة — توفير محتمل ${hsize(waste)}`;
+ $('dup_list').innerHTML=DUPS.map((g,gi)=>`<div style="padding:8px 10px;border-bottom:2px solid var(--line)"><div class="hint">مجموعة ${gi+1} • ${esc(g.reason)}</div>`+
+  g.files.map((f,fi)=>`<label class="pfr" style="grid-template-columns:22px 1fr auto;cursor:pointer"><input type="checkbox" data-g="${gi}" data-f="${fi}" ${fi?'checked':''} style="accent-color:var(--acc)">
+  <span><a href="${f.url}" target="_blank" style="color:var(--txt)">${esc(f.name)}</a><br><small>📁 ${esc(f.project)} / ${esc(f.rel)}</small></span><small>${f.size}</small></label>`).join('')+'</div>').join('');
+ showCard('dupcard'); $('dupcard').scrollIntoView({behavior:'smooth'});}
+$('dup_go').onclick=async()=>{const items=[...$('dup_list').querySelectorAll('input:checked')].map(c=>{const f=DUPS[+c.dataset.g].files[+c.dataset.f];return {project:f.project,rel:f.rel};});
+ if(!items.length)return alert('لم تحدد شيئاً'); if(!confirm(`نقل ${items.length} ملف إلى مجلد «مكرر - للحذف»؟`))return;
+ const r=await (await fetch('/api/dups/move',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items})})).json();
+ alert(`✔ تم نقل ${r.moved} ملف`); hideCard('dupcard'); loadProjects();};
+// ---------- مكتبتي
+let LIB=[];
+async function loadLib(){LIB=await (await fetch('/api/library'+(C('lib_pages')?'?pages=1':''))).json();
+ const ps=[...new Set(LIB.map(x=>x.project))]; const cur=V('lib_proj');
+ $('lib_proj').innerHTML='<option value="">كل المشاريع</option>'+ps.map(p=>`<option ${p==cur?'selected':''}>${esc(p)}</option>`).join(''); renderLib();}
+const libCard=x=>`<a class="lb" href="${readUrl(x.project,x.rel)}" target="_blank"><div class="row" style="justify-content:space-between"><span class="ic">${x.ext}</span><small class="hint">${x.size}</small></div>
+ <div class="nm">${esc(x.name.replace(/\.[^.]+$/,''))}</div><div class="mt"><span>📁 ${esc(x.project)}</span><span>${x.where?esc(x.where):''}</span></div>
+ <div class="pbar"><i style="width:${x.pct||0}%"></i></div></a>`;
+function renderLib(){const q=V('lib_q').trim().toLowerCase(), pr=V('lib_proj'), ty=V('lib_type');
+ const rec=LIB.filter(x=>x.updated).sort((a,b)=>b.updated.localeCompare(a.updated)).slice(0,8);
+ $('lib_cont').classList.toggle('hide',!rec.length); $('lib_recent').innerHTML=rec.map(libCard).join('');
+ const L=LIB.filter(x=>(!pr||x.project==pr)&&(!ty||x.ext==ty||(ty=='html'&&x.ext=='htm'))&&(!q||x.name.toLowerCase().includes(q))).sort((a,b)=>b.mtime-a.mtime);
+ $('lib_all').innerHTML=L.slice(0,600).map(libCard).join('')||'<div class="hint">لا ملفات</div>';}
+['lib_q','lib_proj','lib_type'].forEach(id=>$(id).addEventListener('input',renderLib)); $('lib_pages').onchange=loadLib;
+// ---------- البحث عن كتاب
+let BOOKS=[];
+async function bookSearch(){const q=V('k_q').trim(); if(q.length<2)return; const src=[...document.querySelectorAll('.ks:checked')].map(x=>x.value).join(',');
+ $('k_info').textContent='جارٍ البحث في المكتبات... (قد يستغرق حتى 30 ثانية)'; $('k_res').innerHTML='';
+ const r=await (await fetch(`/api/books/search?q=${encodeURIComponent(q)}&lang=${V('k_lang')}&limit=${V('k_limit')}&sources=${src}`)).json();
+ BOOKS=r.results; $('k_info').innerHTML=`${BOOKS.length} نتيجة — `+Object.entries(r.status).map(([k,v])=>`${esc(k)}: <b>${esc(v)}</b>`).join(' • ');
+ $('k_res').innerHTML=BOOKS.map((b,i)=>`<div class="res"><div class="h"><div><b>📘 ${esc(b.title)}</b> ${b.author?`<span class="hint">— ${esc(b.author)}</span>`:''} ${b.year?`<span class="hint">(${esc(b.year)})</span>`:''}</div>
+  <span class="tag" style="background:#2a3550;color:#d4a84b">${esc(b.source)}</span></div>
+  <div class="row" style="margin-top:6px">${b.formats.map(f=>`<span class="tag">${esc(f)}</span>`).join(' ')}
+  ${b.direct.map((d,j)=>`<button class="btn sm" onclick="bookDl(${i},BOOKS[${i}].direct[${j}].url)">⬇ ${esc(d.name)}</button>`).join('')}
+  ${b.resolvable?`<button class="btn sec sm" onclick="bookResolve(${i})">🔍 روابط التحميل</button>`:''}
+  ${b.page?`<a class="btn sec sm" href="${esc(b.page)}" target="_blank">🔗 صفحة الكتاب</a>`:''}</div><div id="kr${i}"></div></div>`).join('')||'<div class="hint" style="padding:10px">لا نتائج — جرّب كلمات أقل أو اسم المؤلف.</div>';}
+async function bookResolve(i){const b=BOOKS[i], box=$('kr'+i); box.innerHTML='<div class="hint">جارٍ استخراج الروابط...</div>';
+ const r=await (await fetch('/api/books/resolve?url='+encodeURIComponent(b.page)+(b.rb?'&browser=1':'')+((b.rh||C('k_human'))?'&human=1':''))).json();
+ b.links=r.links; box.innerHTML=(r.msg?`<div class="hint" style="color:var(--warn)">${esc(r.msg)}</div>`:'')+r.links.map((l,j)=>`<div class="fi"><span>📄 ${esc(l.name)} <small>${esc(l.size)}</small></span>
+  <span class="row"><button class="btn sm" onclick="bookDl(${i},BOOKS[${i}].links[${j}].url)">⬇ تنزيل</button><a class="btn sec sm" href="${esc(l.url)}" target="_blank">فتح</a></span></div>`).join('');}
+function bookDl(i,url){const b=BOOKS[i]; start('bookdl',{project:'كتب',url,human:!!(b.rh||C('k_human')),title:(b.title+(b.author?' - '+b.author:'')).slice(0,120),source:b.source});}
+// ---------- المكتبات المضافة
+let SRC={sources:[],presets:[]}, EDIT_ID=null;
+async function loadSources(){SRC=await (await fetch('/api/sources')).json(); renderSources();}
+function renderSources(){
+ $('k_custom').innerHTML=SRC.sources.map(c=>`<label class="chk"><input type="checkbox" class="ks" value="c:${c.id}" checked><span>${esc(c.name)}<small>${c.human?'🛡 أنا إنسان':'مضافة'}</small></span></label>`).join('');
+ $('ka_preset').innerHTML='<option value="">— اختر لتعبئة الحقول —</option>'+SRC.presets.map((p,i)=>`<option value="${i}">${esc(p.name)}</option>`).join('');
+ $('ka_list').innerHTML=SRC.sources.length?'<div class="hint" style="margin-bottom:4px">المكتبات المضافة:</div>'+SRC.sources.map(c=>`<div class="fi"><span>📚 <b>${esc(c.name)}</b> <small style="direction:ltr">${esc(c.search_url)}</small></span>
+  <span class="row"><button class="btn sec sm" onclick="editSrc('${c.id}')">✏ تعديل</button><button class="btn red sm" onclick="delSrc('${c.id}')">🗑 حذف</button></span></div>`).join(''):'';}
+function fillSrc(c){$('ka_name').value=c.name||'';$('ka_url').value=c.search_url||'';$('ka_pat').value=c.pattern||'';$('ka_browser').checked=!!c.browser;$('ka_human').checked=!!c.human;}
+function srcForm(){return {id:EDIT_ID,name:V('ka_name').trim(),search_url:V('ka_url').trim(),pattern:V('ka_pat').trim(),browser:C('ka_browser'),human:C('ka_human')};}
+$('ka_detect').onclick=async()=>{const u=V('ka_site').trim(); if(!u)return alert('ضع رابط الموقع');
+ $('ka_dout').innerHTML='⏳ جارٍ فحص الموقع واكتشاف البحث...'+(C('ka_human')?' (أكمل التحقق في نافذة المتصفح إن ظهرت)':'');
+ const r=await (await fetch('/api/sources/detect',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:u,q:V('ka_dq').trim(),browser:C('ka_browser'),human:C('ka_human')})})).json();
+ if(r.error){$('ka_dout').innerHTML=`<span style="color:var(--bad)">✖ ${esc(r.error)}</span>`;return;}
+ EDIT_ID=null; fillSrc({...r,browser:C('ka_browser'),human:C('ka_human')});
+ $('ka_dout').innerHTML=(r.count?`✔ <b>${esc(r.how||'')}</b> — وجدت <b>${r.count}</b> نتيجة لكلمة «${esc(r.test_q)}»: ${r.sample.map(esc).join(' • ')}<br>راجع الحقول بالأسفل ثم اضغط «💾 حفظ».`
+  :`⚠ ${(r.notes||[]).map(esc).join(' — ')}`)+(r.tried&&r.tried.length?`<details style="margin-top:6px"><summary>المحاولات (${r.tried.length})</summary>${r.tried.map(t=>`<div style="direction:ltr;text-align:left">${esc(t.how)} → ${esc(t.count)} — ${esc(t.url)}</div>`).join('')}</details>`:'');};
+function editSrc(id){const c=SRC.sources.find(x=>x.id==id); EDIT_ID=id; fillSrc(c); $('ka_out').textContent='تعديل: '+c.name;}
+async function delSrc(id){if(!confirm('حذف هذه المكتبة؟'))return; await fetch('/api/sources/'+id,{method:'DELETE'}); loadSources();}
+$('k_addbtn').onclick=()=>{$('k_add').classList.toggle('hide'); EDIT_ID=null; fillSrc({}); $('ka_out').textContent='';};
+$('ka_cancel').onclick=()=>$('k_add').classList.add('hide');
+$('ka_preset').onchange=()=>{const p=SRC.presets[+V('ka_preset')]; if(p){EDIT_ID=null; fillSrc(p);}};
+$('ka_test').onclick=async()=>{const d=srcForm(); d.q=V('ka_q').trim()||'كتاب'; $('ka_out').textContent='جارٍ التجربة...';
+ const r=await (await fetch('/api/sources/test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})).json();
+ $('ka_out').innerHTML=r.error?`<span style="color:var(--bad)">✖ ${esc(r.error)}</span>`:`✔ وجدت ${r.count} نتيجة${r.count?': '+r.sample.map(esc).join(' • '):' — جرّب تعديل «نمط روابط الكتب» أو تفعيل «يحتاج متصفح»'}`;};
+$('ka_save').onclick=async()=>{const r=await fetch('/api/sources',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(srcForm())});
+ const j=await r.json(); if(j.error)return alert(j.error); SRC=j; renderSources(); EDIT_ID=null; fillSrc({}); $('ka_out').textContent='✔ تم الحفظ — ستظهر ضمن المصادر';};
+loadSources();
+$('k_go').onclick=bookSearch; $('k_q').onkeydown=e=>{if(e.key=='Enter')bookSearch();}; $('s_q').onkeydown=e=>{if(e.key=='Enter')doSearch();};
+</script></body></html>
