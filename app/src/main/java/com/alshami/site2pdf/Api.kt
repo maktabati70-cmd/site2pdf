@@ -69,8 +69,8 @@ object Api {
     private fun jobAction(id: String, action: String): String {
         val j = Jobs.map[id] ?: return err("غير موجود")
         when (action) {
-            "stop" -> { j.stop = true; j.setPaused(false); j.log("طلب إيقاف...") }
-            "pause" -> j.setPaused(!j.paused)
+            "stop" -> { j.stop = true; j.pauseTo(false); j.log("طلب إيقاف...") }
+            "pause" -> j.pauseTo(!j.paused)
             "clear" -> j.clearLog()
             "open" -> host?.openFolder(j.folder)
             "zip" -> zipAndShare(if (j.kind == "batch") j.projects.map { Store.projDir(it) } else listOf(j.folder), j.project.ifEmpty { "batch" })

@@ -114,7 +114,7 @@ class Job(val kind: String, var params: JSONObject, val parent: Job? = null) {
 
     fun isPaused(): Boolean = paused || (parent?.isPaused() ?: false)
 
-    fun setPaused(v: Boolean) {
+    fun pauseTo(v: Boolean) {
         if (v && !paused) pauseStart = System.currentTimeMillis()
         else if (!v && paused && pauseStart > 0) { pausedTotal += System.currentTimeMillis() - pauseStart; pauseStart = 0 }
         paused = v
