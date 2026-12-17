@@ -1,6 +1,11 @@
 package com.alshami.site2pdf
 
 import android.annotation.SuppressLint
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
+import android.graphics.RectF
 import android.graphics.pdf.PdfDocument
 import android.print.PdfPrinter
 import android.print.PrintAttributes
@@ -17,6 +22,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import org.json.JSONArray
+import org.json.JSONObject
 import org.json.JSONTokener
 import java.io.ByteArrayInputStream
 import java.io.File
@@ -81,6 +87,7 @@ object Renderer {
 
     fun release() {
         owner = null
+        setDesktop(false)
         if (lock.isLocked) try { lock.unlock() } catch (e: Exception) {}
         show(false)
     }
@@ -148,6 +155,74 @@ object Renderer {
         }
         if (headed) show(false)
         return false
+    }
+
+
+    /** شكل الكمبيوتر: هوية متصفح مكتبي حتى يرسل الموقع تصميمه الكامل */
+    fun setDesktop(on: Boolean) {
+        web.post {
+            web.settings.userAgentString = if (on) DESKTOP_UA else null
+            Net.webUA = web.settings.userAgentString
+        }
+    }
+
+    /** يعرض الصفحة بعرض شاشة كمبيوتر ثم يصغّرها لتظهر كاملة */
+    suspend fun fitDesktop(width: Int = DESKTOP_WIDTH) {
+        inject(); evalRaw("window.__s2p.desktop($width)")
+        delay(700)
+        ui { web.scrollTo(0, 0); web.zoomBy(0.05f) }
+        delay(900)
+    }
+
+    /** PDF مطابق لما يظهر في المتصفح: تُرسم الصفحة كما هي وتُقسّم على صفحات الورق دون قطع الأسطر قدر الإمكان */
+    suspend fun printSnapshot(file: File, attrs: PrintAttributes): Boolean {
+        file.parentFile?.mkdirs()
+        ui { web.scrollTo(0, 0) }
+        delay(300)
+        val info = eval("window.__s2p.layout()") as? JSONObject ?: return false
+        val docW = info.optDouble("w", 0.0); val docH = info.optDouble("h", 0.0); val vw = info.optDouble("vw", 0.0)
+        if (docW <= 0 || docH <= 0 || vw <= 0) return false
+        val arr = info.optJSONArray("b") ?: JSONArray()
+        val breaks = DoubleArray(arr.length()) { arr.optDouble(it) }
+        return ui {
+            try {
+                val ms = attrs.mediaSize ?: PrintAttributes.MediaSize.ISO_A4
+                val pw = ms.widthMils * 72f / 1000f; val ph = ms.heightMils * 72f / 1000f
+                val m = (attrs.minMargins?.leftMils ?: 0) * 72f / 1000f
+                val cw = pw - 2 * m; val ch = ph - 2 * m
+                val dpr = web.width / vw                      // بكسل الشاشة لكل بكسل CSS بالتكبير الحالي
+                val q = 1.5f                                    // دقة أعلى للنص
+                val pxPerCss = (dpr * q).toFloat()
+                val sliceCss = ch / cw * docW                  // ارتفاع صفحة الورق بوحدات CSS
+                val bmpW = (docW * pxPerCss).toInt().coerceIn(1, 4000)
+                val doc = PdfDocument()
+                val paint = Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG)
+                var y = 0.0; var n = 1
+                while (y < docH - 2 && n <= 500) {
+                    var end = minOf(y + sliceCss, docH)
+                    if (end < docH) {
+                        val best = breaks.lastOrNull { it > y + sliceCss * 0.6 && it <= y + sliceCss }
+                        if (best != null) end = best
+                    }
+                    val hCss = end - y
+                    val bmpH = (hCss * pxPerCss).toInt().coerceAtLeast(1)
+                    val bmp = Bitmap.createBitmap(bmpW, bmpH, Bitmap.Config.ARGB_8888)
+                    val c = Canvas(bmp)
+                    c.drawColor(Color.WHITE)
+                    c.scale(q, q)
+                    c.translate(0f, -(y * dpr).toFloat())
+                    web.draw(c)
+                    val page = doc.startPage(PdfDocument.PageInfo.Builder(pw.toInt(), ph.toInt(), n).create())
+                    page.canvas.drawBitmap(bmp, null, RectF(m, m, m + cw, m + (hCss / docW * cw).toFloat()), paint)
+                    doc.finishPage(page)
+                    bmp.recycle()
+                    y = end; n++
+                }
+                FileOutputStream(file).use { doc.writeTo(it) }
+                doc.close()
+                file.length() > 0
+            } catch (e: Throwable) { false }
+        }
     }
 
     /** طباعة الصفحة الحالية إلى PDF (نص حقيقي)، مع بديل بالصور إن تعذّر */

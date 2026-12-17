@@ -111,6 +111,10 @@ object PdfJob {
             .put("popups", p.optBoolean("popups")).put("noimg", p.optBoolean("noimg")).put("custom", p.optString("custom").trim())
         Renderer.blockAds = p.optBoolean("ads"); Renderer.blockImages = p.optBoolean("noimg")
         val attrs = PdfOps.attrs(p)
+        val desktopLook = p.optString("look", "desktop") == "desktop"
+        val textDir = p.optString("dir", "auto")
+        Renderer.setDesktop(desktopLook)
+        if (desktopLook) job.log("🖥 شكل الصفحة: مطابق للموقع كما يظهر على الكمبيوتر")
         val fmt = p.optString("num_format", "dash"); val pos = p.optString("num_pos", "bottom-center")
         if (headed) job.log("🖥 وضع «أنا إنسان»: إذا ظهرت صفحة تحقق يظهر المتصفح أسفل الشاشة لتكملها بنفسك")
 
@@ -133,6 +137,7 @@ object PdfJob {
                 blockedRun = 0
                 val links = if (mode == "crawl" && depth < maxDepth) Renderer.links() else emptyList()
                 if (!already) {
+                    if (desktopLook) Renderer.fitDesktop()
                     Renderer.scrollAll()
                     var title = Renderer.title().trim().ifEmpty { urlPath(url).trim('/').ifEmpty { hostKey(url) } }
                     val (mdate, mtitle, msec) = meta[url] ?: Triple("", "", "")
@@ -140,7 +145,8 @@ object PdfJob {
                     val section = if (split) msec.ifEmpty { urlSection(url) } else ""
                     Renderer.inject()
                     Renderer.evalRaw("window.__s2p.clean($opts)")
-                    if (p.optString("media", "screen") != "print") Renderer.evalRaw("window.__s2p.screenMode()")
+                    if (textDir == "rtl" || textDir == "ltr") Renderer.evalRaw("window.__s2p.setDir('$textDir')")
+                    if (desktopLook || p.optString("media", "screen") != "print") Renderer.evalRaw("window.__s2p.screenMode()")
                     val sc = p.optDouble("scale", 1.0)
                     if (sc != 1.0) Renderer.evalRaw("document.documentElement.style.zoom='$sc'")
                     if (!p.optBoolean("background", true)) Renderer.evalRaw("(function(){const s=document.createElement('style');s.textContent='*{background:transparent!important;-webkit-print-color-adjust:economy!important}';document.head.appendChild(s)})()")
@@ -155,7 +161,11 @@ object PdfJob {
                     val fname = (if (p.optBoolean("number_files", true)) String.format("%04d - ", num) else "") + datePart + safeName(title, 70) + ".pdf"
                     val sdir = if (section.isNotEmpty()) File(pagesDir, safeName(section, 50)) else pagesDir
                     val f = File(sdir, fname)
-                    if (!Renderer.printPdf(f, attrs)) throw IllegalStateException("تعذّر إنشاء PDF لهذه الصفحة")
+                    val printed = if (desktopLook) {
+                        delay(500)
+                        Renderer.printSnapshot(f, attrs).also { if (!it) job.log("  ⚠ تعذّر الرسم المطابق — استخدام طريقة الطباعة") } || Renderer.printPdf(f, attrs)
+                    } else Renderer.printPdf(f, attrs)
+                    if (!printed) throw IllegalStateException("تعذّر إنشاء PDF لهذه الصفحة")
                     val nPages = PdfOps.pageCount(f)
                     var rawRel: String? = null
                     if (p.optBoolean("number_each") && fmt != "none") {

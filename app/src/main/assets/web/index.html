@@ -141,7 +141,13 @@ details.adv>.grid{padding:0 12px 14px}
   <input type="text" class="url" id="p_url" placeholder="https://example.com">
   <input type="text" id="p_proj" placeholder="اسم المشروع / المجلد (اختياري — افتراضياً اسم الموقع)"></div>
  <textarea id="p_list" class="hide" style="margin-top:10px" placeholder="ضع رابطاً في كل سطر"></textarea>
- <div class="actions"><button class="btn big" id="go_pdf">▶ تحويل الكل مباشرة</button><button class="btn sec big" id="disc_pdf">🔍 اكتشاف المقالات واختيارها</button></div>
+ <div class="grid" style="margin-top:12px">
+  <label class="f">شكل الصفحة في الـ PDF<select id="p_look"><option value="desktop" selected>مطابق للموقع (كما على الكمبيوتر)</option><option value="text">نص قابل للبحث والنسخ (تخطيط الطباعة)</option></select></label>
+  <label class="f">اتجاه النص<select id="p_dir"><option value="auto" selected>كما في الموقع</option><option value="rtl">من اليمين إلى اليسار</option><option value="ltr">من اليسار إلى اليمين</option></select></label>
+  <label class="chk"><input type="checkbox" id="p_merge"><span>📚 جمع المشروع في ملف PDF واحد<small>بعد التحويل: كتاب كامل مع فهرس وترقيم</small></span></label>
+ </div>
+ <div class="actions"><button class="btn big" id="go_pdf">▶ تحويل الكل مباشرة</button><button class="btn sec big" id="disc_pdf">🔍 اكتشاف المقالات واختيارها</button><button class="btn sec big" id="merge_pdf">📚 تحويل المشروع إلى PDF واحد</button></div>
+ <p class="hint" style="margin:8px 0 0">«تحويل المشروع إلى PDF واحد» يجمع الصفحات المحوّلة سابقاً في هذا المشروع في ملف واحد دون إعادة فتح الموقع.</p>
  <div class="grid crawlopt" style="margin-top:12px">
   <label class="f">أقصى عدد صفحات<input type="number" id="p_max" value="1000" min="1"></label>
   <label class="f onlycrawl hide">عمق الزحف<input type="number" id="p_depth" value="2" min="0"></label>
@@ -162,9 +168,9 @@ details.adv>.grid{padding:0 12px 14px}
 
 <details class="card adv" open><summary><h3>🧹 التنظيف — ما الذي لا تريده في الـ PDF</h3></summary><div class="grid">
  <label class="chk"><input type="checkbox" id="p_ads" checked><span>حذف الإعلانات</span></label>
- <label class="chk"><input type="checkbox" id="p_chrome" checked><span>حذف الهوامش الجانبية والقوائم<small>الترويسة، التذييل، الشريط الجانبي، التعليقات</small></span></label>
+ <label class="chk"><input type="checkbox" id="p_chrome"><span>حذف الهوامش الجانبية والقوائم<small>الترويسة، التذييل، الشريط الجانبي، التعليقات</small></span></label>
  <label class="chk"><input type="checkbox" id="p_popups" checked><span>حذف النوافذ المنبثقة</span></label>
- <label class="chk"><input type="checkbox" id="p_reader" checked><span>وضع القراءة (المحتوى فقط)</span></label>
+ <label class="chk"><input type="checkbox" id="p_reader"><span>وضع القراءة (المحتوى فقط)</span></label>
  <label class="chk"><input type="checkbox" id="p_noimg"><span>بدون صور</span></label>
  <label class="chk"><input type="checkbox" id="p_bg" checked><span>طباعة الخلفيات والألوان</span></label>
  <label class="f" style="grid-column:1/-1">عناصر إضافية للحذف (محددات CSS)<input type="text" id="p_custom" style="direction:ltr" placeholder=".author-box, #newsletter"></label>
@@ -421,7 +427,7 @@ function pdfParams(){return {mode:document.querySelector('input[name=mode]:check
  same_path:C('p_samepath'),subdomains:C('p_subs'),split_sections:C('p_split'),section_books:false,epub:C('p_epub'),only_new:C('p_onlynew'),headed:C('p_headed'),
  ads:C('p_ads'),chrome:C('p_chrome'),popups:C('p_popups'),reader:C('p_reader'),noimg:C('p_noimg'),background:C('p_bg'),custom:V('p_custom'),
  margin:V('p_margin'),paper:V('p_paper'),landscape:!!V('p_land'),scale:+V('p_scale'),media:V('p_media'),num_format:V('p_numfmt'),num_pos:V('p_numpos'),
- num_start:+V('p_numstart'),merge:false,toc:true,number_files:C('p_numfiles'),num_from_title:C('p_numtitle'),date_in_name:C('p_datename'),number_each:C('p_numeach'),
+ num_start:+V('p_numstart'),merge:C('p_merge'),look:V('p_look'),dir:V('p_dir'),toc:true,number_files:C('p_numfiles'),num_from_title:C('p_numtitle'),date_in_name:C('p_datename'),number_each:C('p_numeach'),
  book_title:V('p_title').trim(),delay:+V('p_delay')};}
 function docsParams(){return {url:V('d_url').trim(),project:V('d_proj').trim(),types:[...document.querySelectorAll('.dt:checked')].map(x=>x.value),
  max_pages:+V('d_max'),depth:+V('d_depth'),max_mb:+V('d_mb'),workers:+V('d_workers'),delay:+V('d_delay'),split_sections:C('d_split'),
@@ -437,6 +443,8 @@ async function start(kind,body){
  $('log').textContent=''; $('files').innerHTML=''; $('fc').textContent='0'; $('stats').innerHTML='';
  $('zip').href='/api/job/'+JOB+'/zip'; clearInterval(timer); timer=setInterval(poll,1200); poll(); $('prog').scrollIntoView({behavior:'smooth'});}
 $('go_pdf').onclick=()=>{const p=pdfParams(); if(p.mode!='list'&&!p.url)return alert('أدخل رابط الموقع'); if(p.mode=='list'&&!p.url_list.trim())return alert('أدخل الروابط'); start('pdf',p);};
+$('merge_pdf').onclick=()=>{const p=pdfParams(); if(!p.project&&!p.url)return alert('أدخل اسم المشروع أو رابط الموقع');
+ p.mode='list'; p.url_list=''; p.items=[]; p.merge=true; p.only_new=true; p.html_page=false; start('pdf',p);};
 $('disc_pdf').onclick=()=>{const p=pdfParams(); if(!p.url)return alert('أدخل رابط الموقع'); hideCard('pick'); start('discover',p);};
 $('go_docs').onclick=()=>{const p=docsParams(); if(!p.url)return alert('أدخل رابط الموقع'); if(!p.types.length)return alert('اختر نوعاً'); start('docs',p);};
 $('scan_docs').onclick=()=>{const p=docsParams(); if(!p.url)return alert('أدخل رابط الموقع'); p.scan_only=true; hideCard('pick'); start('docs',p);};
@@ -500,7 +508,7 @@ $('pk_new').onclick=()=>{PICK.items.forEach(x=>x.sel=!x.exists);renderPick();};
 $('pk_close').onclick=()=>hideCard('pick');
 $('pk_go').onclick=()=>{const sel=PICK.items.filter(x=>x.sel); if(!sel.length)return alert('لم تحدد شيئاً');
  let folder=V('pk_folder').trim(); if(!folder){folder=prompt('اسم المجلد:',PICK.project); if(!folder)return;} PICK.project=folder;
- if(PICK.kind=='pdf'){const p=pdfParams(); p.project=PICK.project; p.mode='list'; p.only_new=true; p.html_page=C('pk_html'); p.merge=false;
+ if(PICK.kind=='pdf'){const p=pdfParams(); p.project=PICK.project; p.mode='list'; p.only_new=true; p.html_page=C('pk_html'); p.merge=C('p_merge');
   p.items=sel.map(x=>({url:x.url,title:x.title,date:x.date,section:x.section})); start('pdf',p);}
  else{const p=docsParams(); p.project=PICK.project; p.only_new=true; p.urls=sel.map(x=>({url:x.url,src:x.src,hint:x.title?{text:x.title}:null})); start('docs',p);}
  hideCard('pick');};

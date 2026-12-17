@@ -88,6 +88,41 @@ function screenMode(){
   } catch(e) {}
   return true;
 }
+function setDir(d){
+  if (d !== 'rtl' && d !== 'ltr') return true;
+  try {
+    document.documentElement.setAttribute('dir', d); if (document.body) document.body.setAttribute('dir', d);
+    let n = 0;
+    document.querySelectorAll('body *').forEach(e => {
+      if (++n > 40000) return;
+      const a = getComputedStyle(e).textAlign;
+      if (a === 'left' || a === 'right') e.style.setProperty('text-align', 'start', 'important');
+    });
+    const st = document.createElement('style');
+    st.textContent = `html,body,body *{direction:${d}!important} pre,pre *,code,kbd,samp{direction:ltr!important;text-align:left!important}`;
+    document.head.appendChild(st);
+  } catch(e) {}
+  return true;
+}
+function desktop(w){
+  let m = document.querySelector('meta[name=viewport]');
+  if (!m) { m = document.createElement('meta'); m.name = 'viewport'; (document.head || document.documentElement).appendChild(m); }
+  m.setAttribute('content', 'width=' + w);
+  return true;
+}
+function layout(){
+  const de = document.documentElement, b = document.body;
+  const h = Math.max(de.scrollHeight, b ? b.scrollHeight : 0);
+  const w = Math.max(de.scrollWidth, b ? b.scrollWidth : 0, window.innerWidth);
+  const out = []; let n = 0;
+  document.querySelectorAll('p,li,h1,h2,h3,h4,h5,h6,img,picture,figure,tr,blockquote,pre,table,hr,dl,section,article,header,footer,div').forEach(e => {
+    if (++n > 40000) return;
+    const r = e.getBoundingClientRect(); if (r.height <= 0) return;
+    out.push(Math.round(r.bottom + window.scrollY));
+  });
+  out.sort((a, c) => a - c);
+  return { w: w, h: h, vw: window.innerWidth, b: [...new Set(out)] };
+}
 function scroll(){
   window.__s2pScrolled = 0; let y = 0;
   const t = setInterval(() => { window.scrollBy(0, 800); y += 800;
@@ -100,6 +135,6 @@ function isChallenge(){
   const t = (document.title || '') + ' ' + txt.slice(0, 3000);
   return /(checking your browser|just a moment|confirm you are human|verify you are human|i am human|are you a robot|not a robot|attention required|ddos protection|cf-browser-verification|security check|enable javascript and cookies|تحقق من أنك إنسان|لست روبوت|التحقق من المتصفح)/i.test(t) && txt.length < 3000;
 }
-return { clean: o => clean(Object.assign({adSel: AD_SEL, chromeSel: CHROME_SEL, popupSel: POPUP_SEL}, o)), article, screenMode, scroll, links, isChallenge };
+return { clean: o => clean(Object.assign({adSel: AD_SEL, chromeSel: CHROME_SEL, popupSel: POPUP_SEL}, o)), article, screenMode, scroll, links, isChallenge, setDir, desktop, layout };
 })();
 true;
