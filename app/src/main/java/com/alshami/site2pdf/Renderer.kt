@@ -175,6 +175,14 @@ object Renderer {
     }
 
     /** PDF مطابق لما يظهر في المتصفح: تُرسم الصفحة كما هي وتُقسّم على صفحات الورق دون قطع الأسطر قدر الإمكان */
+    /** ينتظر تحميل الصور (حتى 15 ثانية) */
+    suspend fun waitImages() {
+        withTimeoutOrNull(15000) {
+            while (eval("[...document.images].every(i=>i.complete)") != true) delay(300)
+        }
+        delay(300)
+    }
+
     suspend fun printSnapshot(file: File, attrs: PrintAttributes): Boolean {
         file.parentFile?.mkdirs()
         ui { web.scrollTo(0, 0) }

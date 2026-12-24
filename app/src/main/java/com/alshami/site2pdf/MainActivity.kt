@@ -6,7 +6,16 @@ import android.app.AlertDialog
 import android.app.Dialog
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.graphics.Bitmap
 import android.graphics.Color
+import android.graphics.pdf.PdfRenderer
+import android.os.ParcelFileDescriptor
+import android.util.LruCache
+import android.view.ViewGroup
+import android.widget.AbsListView
+import android.widget.BaseAdapter
+import android.widget.ImageView
+import android.widget.ListView
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -171,7 +180,9 @@ class MainActivity : Activity(), Host {
     private fun uriOf(f: File): Uri = FileProvider.getUriForFile(this, "$packageName.files", f)
 
     private fun openFile(f: File) {
-        if (f.extension.lowercase() in listOf("html", "htm", "txt", "csv")) { viewInApp(f); return }
+        val ext = f.extension.lowercase()
+        if (ext == "pdf") { viewPdf(f); return }
+        if (ext in listOf("html", "htm", "txt", "csv", "jpg", "jpeg", "png", "gif", "webp", "svg")) { viewInApp(f); return }
         val i = Intent(Intent.ACTION_VIEW).setDataAndType(uriOf(f), mime(f)).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         try { startActivity(Intent.createChooser(i, f.name)) } catch (e: Exception) { toast("لا يوجد تطبيق يفتح هذا الملف") }
     }
@@ -197,6 +208,61 @@ class MainActivity : Activity(), Host {
         d.show()
         val proj = findProject(f)
         w.loadUrl("https://appassets.androidplatform.net" + Store.fileUrl(proj, Store.rel(Store.projDir(proj), f)))
+    }
+
+    /** قارئ PDF داخل التطبيق: صفحات متتالية بعرض الشاشة */
+    private fun viewPdf(f: File) {
+        val pfd = try { ParcelFileDescriptor.open(f, ParcelFileDescriptor.MODE_READ_ONLY) } catch (e: Exception) { toast("تعذّر فتح الملف"); return }
+        val pr = try { PdfRenderer(pfd) } catch (e: Exception) { pfd.close(); toast("ملف PDF تالف أو محمي"); return }
+        val d = Dialog(this, android.R.style.Theme_Black_NoTitleBar_Fullscreen)
+        val dm = resources.displayMetrics
+        val cache = object : LruCache<Int, Bitmap>(48 * 1024) { override fun sizeOf(k: Int, v: Bitmap) = v.byteCount / 1024 }
+        fun page(i: Int): Bitmap? = cache.get(i) ?: try {
+            val pg = pr.openPage(i)
+            try {
+                val w = dm.widthPixels.coerceAtMost(1600)
+                val h = (w.toFloat() * pg.height / pg.width).toInt().coerceAtLeast(1)
+                val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+                bmp.eraseColor(Color.WHITE)
+                pg.render(bmp, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+                cache.put(i, bmp); bmp
+            } finally { pg.close() }
+        } catch (e: Exception) { null }
+        val counter = TextView(this).apply { setTextColor(Color.parseColor("#F3D48B")); textSize = 13f; setPadding(16, 0, 16, 0) }
+        val list = ListView(this).apply {
+            setBackgroundColor(Color.parseColor("#3A3F4A")); dividerHeight = 12
+            adapter = object : BaseAdapter() {
+                override fun getCount() = pr.pageCount
+                override fun getItem(i: Int) = i
+                override fun getItemId(i: Int) = i.toLong()
+                override fun getView(i: Int, cv: View?, parent: ViewGroup?): View {
+                    val iv = (cv as? ImageView) ?: ImageView(this@MainActivity).apply {
+                        adjustViewBounds = true; scaleType = ImageView.ScaleType.FIT_CENTER
+                        layoutParams = AbsListView.LayoutParams(-1, -2)
+                    }
+                    iv.setImageBitmap(page(i)); return iv
+                }
+            }
+            setOnScrollListener(object : AbsListView.OnScrollListener {
+                override fun onScrollStateChanged(v: AbsListView?, s: Int) {}
+                override fun onScroll(v: AbsListView?, first: Int, vis: Int, total: Int) { counter.text = "${first + 1} / ${pr.pageCount}" }
+            })
+        }
+        val bar = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
+            setBackgroundColor(Color.parseColor("#111A2E")); setPadding(12, 8, 12, 8)
+            addView(Button(this@MainActivity).apply { text = "✖ إغلاق"; setOnClickListener { d.dismiss() } })
+            addView(TextView(this@MainActivity).apply { text = f.nameWithoutExtension; setTextColor(Color.WHITE); textSize = 13f; maxLines = 1; setPadding(12, 0, 12, 0) }, LinearLayout.LayoutParams(0, -2, 1f))
+            addView(counter)
+            addView(Button(this@MainActivity).apply { text = "مشاركة"; setOnClickListener { shareFile(f, "application/pdf") } })
+        }
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        box.addView(bar, LinearLayout.LayoutParams(-1, -2))
+        box.addView(list, LinearLayout.LayoutParams(-1, 0, 1f))
+        d.setContentView(box)
+        d.setOnDismissListener { cache.evictAll(); try { pr.close(); pfd.close() } catch (e: Exception) {} }
+        counter.text = "1 / ${pr.pageCount}"
+        d.show()
     }
 
     private fun findProject(f: File): String {

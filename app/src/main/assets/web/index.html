@@ -1,14 +1,16 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>محوّل المواقع إلى PDF</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>محوّل المواقع إلى PDF</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0a0f1d;--bg2:#0d1426;--card:#111a2e;--card2:#16213a;--line:#223150;--line2:#2c3d63;--txt:#e8edf7;--mut:#8e9bb8;
 --acc:#e0b354;--acc2:#f3d48b;--accbg:rgba(224,179,84,.12);--ok:#34c38f;--bad:#ef5b5b;--warn:#f0a73a;--info:#4fa3f7;--r:14px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+html,body{max-width:100%;overflow-x:hidden}
+a,b,span,small,div,label{overflow-wrap:anywhere}
 body{margin:0;background:radial-gradient(1200px 600px at 100% -10%,#1a2546 0%,transparent 60%),var(--bg);color:var(--txt);
  font-family:'Tajawal','Segoe UI',Tahoma,Arial,sans-serif;font-size:14.5px;min-height:100vh}
 ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#26365a;border-radius:10px;border:2px solid var(--bg)}::-webkit-scrollbar-track{background:transparent}
-.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
 .side{position:sticky;top:0;height:100vh;background:linear-gradient(180deg,#0e1730,#0a1124);border-left:1px solid var(--line);display:flex;flex-direction:column;padding:18px 14px;gap:6px}
 .brand{display:flex;align-items:center;gap:10px;padding:4px 6px 16px;border-bottom:1px solid var(--line);margin-bottom:10px}
 .brand .lg{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--acc),#b9862b);display:grid;place-items:center;color:#1a1204;font-weight:900;font-size:13px;box-shadow:0 6px 18px rgba(224,179,84,.25)}
@@ -44,7 +46,7 @@ input.url{direction:ltr;text-align:left;font-size:15px;padding:12px 14px}
 .btn:disabled{opacity:.45;cursor:default;filter:none}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .seg{display:inline-flex;background:var(--bg2);border:1px solid var(--line2);border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap}
-.seg label{padding:8px 16px;cursor:pointer;color:var(--mut);border-radius:9px;transition:.15s} .seg input{display:none}
+.seg{display:flex}.seg label{flex:1;text-align:center;padding:8px 12px;cursor:pointer;color:var(--mut);border-radius:9px;transition:.15s} .seg input{display:none}
 .seg label:has(input:checked){background:linear-gradient(135deg,var(--acc),#c99632);color:#1a1204;font-weight:700}
 .bar{height:12px;background:var(--bg2);border-radius:20px;overflow:hidden;margin:12px 0;border:1px solid var(--line)}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,#c99632,var(--acc2));width:0;transition:width .4s;border-radius:20px}
@@ -106,6 +108,18 @@ details.adv>.grid{padding:0 18px 18px}
 .res{padding:12px;border-bottom:1px solid var(--line)}.res .h{display:flex;justify-content:space-between;gap:10px}.res .sn{color:#c7d0e2;font-size:13px;margin-top:6px;line-height:1.8}
 mark{background:var(--acc);color:#111;border-radius:3px;padding:0 2px}
 details summary{cursor:pointer;color:var(--mut)}
+/* النمط النهاري */
+body.light{--bg:#f3f1ec;--bg2:#ffffff;--card:#ffffff;--card2:#f1eee6;--line:#e2ddd0;--line2:#cfc7b4;--txt:#1d2433;--mut:#6b7280;
+ --acc:#b8862b;--acc2:#8a6114;--accbg:rgba(184,134,43,.12);background:var(--bg)}
+body.light .side{background:#fbfaf6}
+body.light .card{background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+body.light .hero{background:linear-gradient(180deg,#fffaf0,#fff);border-color:rgba(184,134,43,.35)}
+body.light .log{background:#faf8f3;color:#374151}
+body.light .btn{color:#fff}body.light .btn.sec{color:var(--txt)}body.light .seg label:has(input:checked){color:#fff}
+body.light .pbar{background:#e8e3d6}
+body.light .tag{color:#17734f}
+body.light .st.running{color:#1d5fa8}body.light .st.done{color:#17734f}body.light .st.error{color:#b42318}body.light .st.paused{color:#9a5b00}
+.thm{background:var(--card2);border:1px solid var(--line2);color:var(--txt);border-radius:20px;padding:4px 12px;font:inherit;font-size:12px;cursor:pointer}
 @media (max-width:900px){
 .side{padding:10px 10px 6px;gap:4px;border-left:0;border-bottom:1px solid var(--line)}.brand{padding:0 4px 8px;margin-bottom:4px}
 .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{white-space:nowrap;flex:none}
@@ -115,7 +129,7 @@ details summary{cursor:pointer;color:var(--mut)}
 .pfr{grid-template-columns:1fr}.pfr .row{justify-content:flex-start}.pi .d,.pi .s{display:none}
 .log{height:220px}.libgrid{grid-template-columns:1fr}
 details.adv>.grid{padding:0 12px 14px}
-.app{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:column}.tabs{flex-direction:row;flex-wrap:wrap}.tab{padding:8px 12px}.side .foot{display:none}.wrap{padding:14px}}
+.app{grid-template-columns:minmax(0,1fr)}.side{position:static;height:auto;flex-direction:column}.tabs{flex-direction:row;flex-wrap:wrap}.tab{padding:8px 12px}.side .foot{display:none}.wrap{padding:14px}}
 </style></head><body>
 <div class="app">
 <aside class="side">
@@ -127,70 +141,61 @@ details.adv>.grid{padding:0 12px 14px}
  <div class="foot">تطوير أبو عبدالله الشامي<br><a href="https://wa.me/963968744241" target="_blank">💬 تواصل مع المطور</a></div>
 </aside>
 <main class="wrap">
-<div class="ptitle"><div><h2 id="pt_h">📄 تحويل إلى PDF</h2><p id="pt_p"></p></div><span class="ver">Android 1.0</span></div>
+<div class="ptitle"><div><h2 id="pt_h">📄 تحويل إلى PDF</h2><p id="pt_p"></p></div><div class="row"><button class="thm" id="thm">☀ نهاري</button><span class="ver" id="ver">Android</span></div></div>
 
 <!-- ============ تبويب PDF ============ -->
 <div id="t-pdf">
 <div class="card hero"><h3>🌐 الموقع المراد تحويله</h3>
- <div class="row" style="margin-bottom:12px"><div class="seg">
-  <label><input type="radio" name="mode" value="site" checked><span>الموقع كاملاً (مرتب)</span></label>
+ <div class="seg">
+  <label><input type="radio" name="mode" value="site" checked><span>الموقع كاملاً</span></label>
   <label><input type="radio" name="mode" value="single"><span>صفحة واحدة</span></label>
-  <label><input type="radio" name="mode" value="crawl"><span>زحف على الروابط</span></label>
-  <label><input type="radio" name="mode" value="list"><span>قائمة روابط</span></label></div></div>
- <div class="grid" style="grid-template-columns:2fr 1fr">
-  <input type="text" class="url" id="p_url" placeholder="https://example.com">
-  <input type="text" id="p_proj" placeholder="اسم المشروع / المجلد (اختياري — افتراضياً اسم الموقع)"></div>
- <textarea id="p_list" class="hide" style="margin-top:10px" placeholder="ضع رابطاً في كل سطر"></textarea>
+  <label><input type="radio" name="mode" value="list"><span>قائمة روابط</span></label></div>
+ <input type="text" class="url" id="p_url" placeholder="https://example.com" style="margin-top:12px">
+ <textarea id="p_list" class="hide" style="margin-top:12px" placeholder="ضع رابطاً في كل سطر"></textarea>
  <div class="grid" style="margin-top:12px">
-  <label class="f">شكل الصفحة في الـ PDF<select id="p_look"><option value="desktop" selected>مطابق للموقع (كما على الكمبيوتر)</option><option value="text">نص قابل للبحث والنسخ (تخطيط الطباعة)</option></select></label>
-  <label class="f">اتجاه النص<select id="p_dir"><option value="auto" selected>كما في الموقع</option><option value="rtl">من اليمين إلى اليسار</option><option value="ltr">من اليسار إلى اليمين</option></select></label>
-  <label class="chk"><input type="checkbox" id="p_merge"><span>📚 جمع المشروع في ملف PDF واحد<small>بعد التحويل: كتاب كامل مع فهرس وترقيم</small></span></label>
- </div>
- <div class="actions"><button class="btn big" id="go_pdf">▶ تحويل الكل مباشرة</button><button class="btn sec big" id="disc_pdf">🔍 اكتشاف المقالات واختيارها</button><button class="btn sec big" id="merge_pdf">📚 تحويل المشروع إلى PDF واحد</button></div>
- <p class="hint" style="margin:8px 0 0">«تحويل المشروع إلى PDF واحد» يجمع الصفحات المحوّلة سابقاً في هذا المشروع في ملف واحد دون إعادة فتح الموقع.</p>
- <div class="grid crawlopt" style="margin-top:12px">
-  <label class="f">أقصى عدد صفحات<input type="number" id="p_max" value="1000" min="1"></label>
-  <label class="f onlycrawl hide">عمق الزحف<input type="number" id="p_depth" value="2" min="0"></label>
-  <label class="f onlysite">الترتيب<select id="p_order"><option value="asc">من الأقدم إلى الأحدث</option><option value="desc">من الأحدث إلى الأقدم</option><option value="pages_first">الصفحات الثابتة أولاً</option></select></label>
-  <label class="f">روابط تحتوي على (فاصلة ,)<input type="text" id="p_inc" placeholder="/articles/, /blog/"></label>
-  <label class="f">استبعاد الروابط التي تحتوي<input type="text" id="p_exc" placeholder="/tag/, /author/"></label>
-  <label class="chk onlysite"><input type="checkbox" id="p_withpages" checked><span>تضمين الصفحات الثابتة<small>من نحن، اتصل بنا...</small></span></label>
-  <label class="chk onlycrawl hide"><input type="checkbox" id="p_samepath"><span>ضمن نفس المسار فقط</span></label>
-  <label class="chk onlycrawl hide"><input type="checkbox" id="p_subs" checked><span>تضمين النطاقات الفرعية</span></label>
+  <label class="f">شكل الـ PDF<select id="p_look">
+   <option value="desktop" selected>مطابق للموقع (كما على الكمبيوتر)</option>
+   <option value="read">نص وصور بخط واضح (للقراءة)</option>
+   <option value="text">نص قابل للبحث (شكل الطباعة)</option></select></label>
+  <label class="f">اتجاه النص<select id="p_dir"><option value="auto" selected>تلقائي (كما في الموقع)</option><option value="rtl">من اليمين إلى اليسار</option><option value="ltr">من اليسار إلى اليمين</option></select></label>
+  <label class="f onlyread">حجم الخط<select id="p_fs"><option value="16">صغير 16</option><option value="18">18</option><option value="20" selected>متوسط 20</option><option value="22">22</option><option value="24">كبير 24</option><option value="28">28</option><option value="32">كبير جداً 32</option></select></label>
  </div>
  <div class="grid" style="margin-top:12px">
-  <label class="chk"><input type="checkbox" id="p_split" checked><span>📂 كل قسم في مجلد<small>حسب تصنيفات الموقع أو مسار الرابط</small></span></label>
-  <label class="chk hide"><input type="checkbox" id="p_epub"><span>📱 كتاب EPUB<small>للهاتف وأجهزة القراءة، مع الصور</small></span></label>
-  <label class="chk"><input type="checkbox" id="p_onlynew" checked><span>🆕 تحويل الجديد فقط<small>يتخطى ما حُوِّل سابقاً في نفس المشروع</small></span></label>
-  <label class="chk"><input type="checkbox" id="p_headed" checked><span>🛡 إظهار المتصفح<small>يظهر أسفل الشاشة عند صفحة «أنا إنسان» لتجتازها بنفسك مرة واحدة</small></span></label>
+  <label class="chk"><input type="checkbox" id="p_merge"><span>📚 جمع الصفحات في ملف PDF واحد<small>كتاب كامل بفهرس وترقيم</small></span></label>
+  <label class="chk"><input type="checkbox" id="p_onlynew" checked><span>🆕 تخطي ما حُوّل سابقاً<small>يكمل من حيث توقف</small></span></label>
  </div>
+ <div class="actions"><button class="btn big" id="go_pdf">▶ ابدأ التحويل</button><button class="btn sec big" id="disc_pdf">🔍 اختيار المقالات أولاً</button></div>
 </div>
 
-<details class="card adv" open><summary><h3>🧹 التنظيف — ما الذي لا تريده في الـ PDF</h3></summary><div class="grid">
+<details class="card adv"><summary><h3>🧹 التنظيف</h3></summary><div class="grid">
  <label class="chk"><input type="checkbox" id="p_ads" checked><span>حذف الإعلانات</span></label>
- <label class="chk"><input type="checkbox" id="p_chrome"><span>حذف الهوامش الجانبية والقوائم<small>الترويسة، التذييل، الشريط الجانبي، التعليقات</small></span></label>
  <label class="chk"><input type="checkbox" id="p_popups" checked><span>حذف النوافذ المنبثقة</span></label>
- <label class="chk"><input type="checkbox" id="p_reader"><span>وضع القراءة (المحتوى فقط)</span></label>
+ <label class="chk"><input type="checkbox" id="p_chrome"><span>حذف القوائم والهوامش الجانبية<small>الترويسة، التذييل، الشريط الجانبي، التعليقات</small></span></label>
  <label class="chk"><input type="checkbox" id="p_noimg"><span>بدون صور</span></label>
- <label class="chk"><input type="checkbox" id="p_bg" checked><span>طباعة الخلفيات والألوان</span></label>
- <label class="f" style="grid-column:1/-1">عناصر إضافية للحذف (محددات CSS)<input type="text" id="p_custom" style="direction:ltr" placeholder=".author-box, #newsletter"></label>
 </div></details>
 
-<details class="card adv"><summary><h3>📐 الصفحة والترقيم</h3></summary><div class="grid">
- <label class="f">هامش الصفحة<select id="p_margin"><option value="none">بدون هامش</option><option value="small" selected>صغير</option><option value="normal">عادي</option><option value="wide">عريض</option></select></label>
+<details class="card adv"><summary><h3>⚙ إعدادات إضافية</h3></summary><div class="grid">
+ <label class="f">اسم المشروع (المجلد)<input type="text" id="p_proj" placeholder="افتراضياً اسم الموقع"></label>
+ <label class="f">عنوان الكتاب المدموج<input type="text" id="p_title" placeholder="افتراضياً اسم المشروع"></label>
+ <label class="f onlysite">الترتيب<select id="p_order"><option value="asc">من الأقدم إلى الأحدث</option><option value="desc">من الأحدث إلى الأقدم</option><option value="pages_first">الصفحات الثابتة أولاً</option></select></label>
+ <label class="f onlysite">أقصى عدد صفحات<input type="number" id="p_max" value="1000" min="1"></label>
+ <label class="f onlysite">روابط تحتوي على (فاصلة ,)<input type="text" id="p_inc" placeholder="/articles/, /blog/" style="direction:ltr"></label>
+ <label class="f onlysite">استبعاد روابط تحتوي<input type="text" id="p_exc" placeholder="/tag/, /author/" style="direction:ltr"></label>
  <label class="f">حجم الورق<select id="p_paper"><option>A4</option><option>A3</option><option>A5</option><option>Letter</option></select></label>
- <label class="f">الاتجاه<select id="p_land"><option value="">عمودي</option><option value="1">أفقي</option></select></label>
- <label class="f">التكبير<select id="p_scale"><option value="0.7">70%</option><option value="0.8">80%</option><option value="0.9">90%</option><option value="1" selected>100%</option><option value="1.1">110%</option><option value="1.25">125%</option></select></label>
- <label class="f">نمط العرض<select id="p_media"><option value="screen">كما يظهر على الشاشة</option><option value="print">نمط الطباعة الخاص بالموقع</option></select></label>
- <label class="f">شكل الترقيم<select id="p_numfmt"><option value="none">بدون ترقيم</option><option value="n">1</option><option value="dash" selected>- 1 -</option><option value="of">1 / 50</option><option value="page">Page 1 of 50</option></select></label>
+ <label class="f">هامش الصفحة<select id="p_margin"><option value="none">بدون هامش</option><option value="small" selected>صغير</option><option value="normal">عادي</option><option value="wide">عريض</option></select></label>
+ <label class="f">اتجاه الورقة<select id="p_land"><option value="">عمودي</option><option value="1">أفقي</option></select></label>
+ <label class="f">شكل ترقيم الصفحات<select id="p_numfmt"><option value="none">بدون ترقيم</option><option value="n">1</option><option value="dash" selected>- 1 -</option><option value="of">1 / 50</option></select></label>
  <label class="f">موضع الرقم<select id="p_numpos"><option value="bottom-center">أسفل الوسط</option><option value="bottom-left">أسفل اليسار</option><option value="bottom-right">أسفل اليمين</option><option value="top-center">أعلى الوسط</option></select></label>
  <label class="f">ابدأ الترقيم من<input type="number" id="p_numstart" value="1" min="0"></label>
+ <label class="f">انتظار بين الصفحات (ثانية)<input type="number" id="p_delay" value="0.5" step="0.1" min="0"></label>
+ <label class="chk onlysite"><input type="checkbox" id="p_withpages" checked><span>تضمين الصفحات الثابتة<small>من نحن، اتصل بنا...</small></span></label>
+ <label class="chk"><input type="checkbox" id="p_split" checked><span>📂 كل قسم في مجلد</span></label>
  <label class="chk"><input type="checkbox" id="p_numfiles" checked><span>ترقيم أسماء الملفات</span></label>
  <label class="chk"><input type="checkbox" id="p_numtitle" checked><span>🔢 الرقم من عنوان المقال<small>«الحلقة الرابعة والعشرون» ← 0024</small></span></label>
  <label class="chk"><input type="checkbox" id="p_datename" checked><span>التاريخ في اسم الملف</span></label>
  <label class="chk"><input type="checkbox" id="p_numeach"><span>ترقيم صفحات كل ملف منفرد</span></label>
- <label class="f">عنوان الكتاب<input type="text" id="p_title" placeholder="اختياري"></label>
- <label class="f">انتظار بين الصفحات (ثانية)<input type="number" id="p_delay" value="0.5" step="0.1" min="0"></label>
+ <label class="chk"><input type="checkbox" id="p_headed" checked><span>🛡 إظهار المتصفح عند «أنا إنسان»</span></label>
+ <label class="f" style="grid-column:1/-1">عناصر إضافية للحذف (محددات CSS)<input type="text" id="p_custom" style="direction:ltr" placeholder=".author-box, #newsletter"></label>
 </div></details>
 </div>
 
@@ -215,7 +220,7 @@ details.adv>.grid{padding:0 12px 14px}
  </div>
  <div class="actions"><button class="btn big" id="go_docs">▶ فحص وتنزيل الكل</button><button class="btn sec big" id="scan_docs">🔍 فحص فقط واختيار الوثائق</button></div>
  <p class="hint" style="margin:10px 0 0">يفحص كل الروابط الداخلية وينزّل الوثائق فقط في: مجلد المشروع ← وثائق ← القسم ← النوع.</p></div>
-<details class="card adv" open><summary><h3>⚙ إعدادات الفحص</h3></summary><div class="grid">
+<details class="card adv"><summary><h3>⚙ إعدادات الفحص</h3></summary><div class="grid">
  <label class="f">أقصى عدد صفحات للفحص<input type="number" id="d_max" value="300" min="1"></label>
  <label class="f">عمق الزحف<input type="number" id="d_depth" value="4" min="0"></label>
  <label class="f">أقصى حجم للملف (MB)<input type="number" id="d_mb" value="200"></label>
@@ -223,7 +228,6 @@ details.adv>.grid{padding:0 12px 14px}
  <label class="f">انتظار بين الصفحات (ثانية)<input type="number" id="d_delay" value="0.3" step="0.1" min="0"></label>
  <label class="chk"><input type="checkbox" id="d_split" checked><span>📂 كل قسم في مجلد</span></label>
  <label class="chk"><input type="checkbox" id="d_onlynew" checked><span>🆕 تنزيل الجديد فقط</span></label>
- <label class="chk"><input type="checkbox" id="d_index" checked><span>🔎 فهرسة النصوص بعد التنزيل<small>للبحث داخل الوثائق</small></span></label>
  <label class="chk"><input type="checkbox" id="d_ext" checked><span>وثائق مستضافة خارج الموقع</span></label>
  <label class="chk"><input type="checkbox" id="d_head"><span>فحص روابط التنزيل المخفية<small>download.php?id=5</small></span></label>
  <label class="chk"><input type="checkbox" id="d_subs" checked><span>تضمين النطاقات الفرعية</span></label>
@@ -313,20 +317,7 @@ details.adv>.grid{padding:0 12px 14px}
 
 <!-- ============ ملفات المشروع والأدوات ============ -->
 <div class="card hide" id="pfiles">
- <div class="row" style="justify-content:space-between"><h3 style="margin:0" id="pf_title">🗂 الملفات</h3><button class="btn sec sm" onclick="hideCard('pfiles')">✖ إغلاق</button></div>
- <div class="grid hide" style="margin:12px 0">
-  <div class="card" style="margin:0;background:var(--card2)"><b>🔤 OCR للملفات المصوّرة</b><div class="hint">يحوّل الصور إلى نص قابل للبحث والنسخ</div><div id="tl_tess" class="toolst"></div>
-   <div class="row" style="margin-top:8px"><select id="ocr_lang" style="width:auto"><option value="ara+eng">عربي + إنجليزي</option><option value="ara">عربي</option><option value="eng">إنجليزي</option><option value="ara+fra">عربي + فرنسي</option></select>
-   <select id="ocr_dpi" style="width:auto"><option value="200">سريع 200</option><option value="250" selected>متوازن 250</option><option value="300">دقيق 300</option></select>
-   <button class="btn sm" onclick="toolJob('ocr')">▶ كل المصوّر</button></div></div>
-  <div class="card" style="margin:0;background:var(--card2)"><b>🗜 ضغط PDF</b><div class="hint">نسخة مضغوطة بجانب الأصل</div><div id="tl_gs" class="toolst"></div>
-   <div class="row" style="margin-top:8px"><select id="cmp_level" style="width:auto"><option value="light">خفيف</option><option value="medium" selected>متوسط</option><option value="strong">قوي</option></select>
-   <span class="hint">أكبر من</span><input type="number" id="cmp_min" value="5" style="width:60px"><span class="hint">MB</span><button class="btn sm" onclick="toolJob('compress')">▶ ضغط</button></div></div>
-  <div class="card" style="margin:0;background:var(--card2)"><b>📱 EPUB و 🔁 المكرر</b><div class="hint">كتاب إلكتروني من مقالات المشروع • كشف الملفات المكررة</div>
-   <div class="row" style="margin-top:8px"><button class="btn sm" onclick="toolJob('epub')">📱 إنشاء EPUB</button><button class="btn sec sm" onclick="toolJob('dups')">🔁 كشف المكرر</button>
-   <button class="btn sec sm" onclick="toolJob('smartname')" title="تسمية الوثائق ذات الأسماء العامة مثل document (3).pdf بعناوينها الحقيقية">🏷 تسمية ذكية</button>
-   <button class="btn sec sm" onclick="toolJob('renumber')" title="إعادة تسمية الملفات حسب رقم الحلقة في العنوان وإعادة بناء الكتاب">🔢 إعادة الترقيم</button></div></div>
- </div>
+ <div class="row" style="justify-content:space-between"><h3 style="margin:0" id="pf_title">🗂 الملفات</h3><div class="row"><button class="btn sec sm" id="pf_open">📂 فتح المجلد</button><button class="btn sec sm" onclick="hideCard('pfiles')">✖ إغلاق</button></div></div>
  <div class="mergebar">
   <div class="row" style="justify-content:space-between"><b>📚 دمج ملفات PDF في ملف واحد</b><span class="pill" id="mg_cnt">لم تحدد شيئاً</span></div>
   <div class="row" style="margin-top:10px">
@@ -354,8 +345,8 @@ details.adv>.grid{padding:0 12px 14px}
  <div class="row" style="margin:10px 0">
   <input type="search" id="pk_filter" placeholder="تصفية بالعنوان أو الرابط..." style="flex:1;min-width:200px">
   <select id="pk_sec" style="width:auto;min-width:160px"><option value="">كل الأقسام</option></select>
-  <button class="btn sec sm" id="pk_all">☑ تحديد الكل</button><button class="btn sec sm" id="pk_none">☐ إلغاء تحديد الكل</button>
-  <button class="btn sec sm" id="pk_secsel">📂 تحديد القسم فقط</button><button class="btn sec sm" id="pk_new">🆕 الجديد فقط</button></div>
+  <button class="btn sec sm" id="pk_all">☑ تحديد الظاهر</button><button class="btn sec sm" id="pk_none">☐ إلغاء الكل</button>
+  <button class="btn sec sm" id="pk_new">🆕 الجديد فقط</button></div>
  <div class="grid" style="grid-template-columns:2fr 1fr 1fr;margin-bottom:10px">
   <label class="f">📁 اسم المجلد الذي سيُحفظ فيه المحدد<input type="text" id="pk_folder" placeholder="اسم المجلد"></label>
   <label class="chk"><input type="checkbox" id="pk_html" checked><span>📃 صفحة واحدة لكل المقالات<small>ملف HTML بفهرس، يعمل بدون إنترنت</small></span></label></div>
@@ -367,7 +358,7 @@ details.adv>.grid{padding:0 12px 14px}
 <div class="card" id="prog" style="display:none">
  <div class="row" style="justify-content:space-between"><h3 style="margin:0">التقدم <span class="st" id="st">—</span> <span class="hint" id="pj"></span></h3>
   <div class="row"><button class="btn warn sm" id="pause">⏸ إيقاف مؤقت</button><button class="btn red sm" id="stop">⏹ إيقاف</button>
-  <button class="btn sec sm" id="clear">🧹 مسح السجل</button><button class="btn sec sm" id="openf">📂 فتح المجلد</button><button class="btn sec sm" onclick="window.Android&&Android.showBrowser()">🌐 المتصفح</button><a class="btn sec sm" id="zip" href="#">🗜 ZIP</a></div></div>
+  <button class="btn sec sm" id="openf">📂 فتح المجلد</button><button class="btn sec sm" onclick="window.Android&&Android.showBrowser()">🌐 المتصفح</button><a class="btn sec sm" id="zip" href="#">📤 مشاركة ZIP</a></div></div>
  <div class="bar"><i id="barf"></i></div>
  <div class="row" style="justify-content:space-between"><div class="hint" id="cnt"></div><div class="stats" id="stats"></div></div>
  <div class="main" id="mainf"></div>
@@ -410,10 +401,10 @@ function openTab(k){document.querySelector('.tab[data-t='+k+']')?.click();}
 if(location.hash=='#lib')setTimeout(()=>openTab('lib'),100);
 function modeUI(){const m=document.querySelector('input[name=mode]:checked').value;
  $('p_url').classList.toggle('hide',m=='list');$('p_list').classList.toggle('hide',m!='list');
- document.querySelector('.crawlopt').classList.toggle('hide',m=='single'||m=='list');
  document.querySelectorAll('.onlysite').forEach(e=>e.classList.toggle('hide',m!='site'));
- document.querySelectorAll('.onlycrawl').forEach(e=>e.classList.toggle('hide',m!='crawl'));
- $('disc_pdf').classList.toggle('hide',m!='site'&&m!='crawl');}
+ $('disc_pdf').classList.toggle('hide',m!='site');}
+function lookUI(){document.querySelectorAll('.onlyread').forEach(e=>e.classList.toggle('hide',V('p_look')!='read'));}
+$('p_look').onchange=lookUI; setTimeout(lookUI,0);
 document.querySelectorAll('input[name=mode]').forEach(r=>r.onchange=modeUI); modeUI();
 const C=id=>$(id).checked, V=id=>$(id).value;
 // إذا تغيّر الموقع إلى نطاق آخر يُمسح اسم المشروع القديم حتى لا تُحفظ الملفات في مجلد الموقع السابق
@@ -423,15 +414,15 @@ const hostOf=u=>{try{return new URL(/^https?:/.test(u)?u:'https://'+u).hostname.
  $(u).addEventListener('change',()=>{const h=hostOf(V(u)); if(V(pj).trim()&&$(pj).dataset.forHost&&$(pj).dataset.forHost!==h){$(pj).value='';}
   if(!V(pj).trim())$(pj).placeholder='اسم المشروع / المجلد (اختياري — سيكون: '+(h||'اسم الموقع')+')';});});
 function pdfParams(){return {mode:document.querySelector('input[name=mode]:checked').value,url:V('p_url').trim(),url_list:V('p_list'),project:V('p_proj').trim(),
- max_pages:+V('p_max'),depth:+V('p_depth'),include:V('p_inc'),exclude:V('p_exc'),order:V('p_order'),with_pages:C('p_withpages'),
- same_path:C('p_samepath'),subdomains:C('p_subs'),split_sections:C('p_split'),section_books:false,epub:C('p_epub'),only_new:C('p_onlynew'),headed:C('p_headed'),
- ads:C('p_ads'),chrome:C('p_chrome'),popups:C('p_popups'),reader:C('p_reader'),noimg:C('p_noimg'),background:C('p_bg'),custom:V('p_custom'),
- margin:V('p_margin'),paper:V('p_paper'),landscape:!!V('p_land'),scale:+V('p_scale'),media:V('p_media'),num_format:V('p_numfmt'),num_pos:V('p_numpos'),
- num_start:+V('p_numstart'),merge:C('p_merge'),look:V('p_look'),dir:V('p_dir'),toc:true,number_files:C('p_numfiles'),num_from_title:C('p_numtitle'),date_in_name:C('p_datename'),number_each:C('p_numeach'),
+ max_pages:+V('p_max'),depth:2,include:V('p_inc'),exclude:V('p_exc'),order:V('p_order'),with_pages:C('p_withpages'),
+ subdomains:true,split_sections:C('p_split'),only_new:C('p_onlynew'),headed:C('p_headed'),
+ ads:C('p_ads'),chrome:C('p_chrome'),popups:C('p_popups'),reader:V('p_look')=='read',noimg:C('p_noimg'),background:true,custom:V('p_custom'),
+ margin:V('p_margin'),paper:V('p_paper'),landscape:!!V('p_land'),scale:1,media:'screen',num_format:V('p_numfmt'),num_pos:V('p_numpos'),
+ num_start:+V('p_numstart'),merge:C('p_merge'),look:V('p_look'),dir:V('p_dir'),font_size:+V('p_fs'),toc:true,number_files:C('p_numfiles'),num_from_title:C('p_numtitle'),date_in_name:C('p_datename'),number_each:C('p_numeach'),
  book_title:V('p_title').trim(),delay:+V('p_delay')};}
 function docsParams(){return {url:V('d_url').trim(),project:V('d_proj').trim(),types:[...document.querySelectorAll('.dt:checked')].map(x=>x.value),
  max_pages:+V('d_max'),depth:+V('d_depth'),max_mb:+V('d_mb'),workers:+V('d_workers'),delay:+V('d_delay'),split_sections:C('d_split'),
- only_new:C('d_onlynew'),index_after:C('d_index'),external_docs:C('d_ext'),head_check:C('d_head'),subdomains:C('d_subs'),insecure:C('d_insecure'),human:C('d_human'),smart_names:C('d_smart')};}
+ only_new:C('d_onlynew'),index_after:false,external_docs:C('d_ext'),head_check:C('d_head'),subdomains:C('d_subs'),insecure:C('d_insecure'),human:C('d_human'),smart_names:C('d_smart')};}
 async function start(kind,body){
  const prev=JOBTAB[CURTAB];
  if(prev){try{const pj=await (await fetch('/api/job/'+prev)).json();
@@ -443,8 +434,6 @@ async function start(kind,body){
  $('log').textContent=''; $('files').innerHTML=''; $('fc').textContent='0'; $('stats').innerHTML='';
  $('zip').href='/api/job/'+JOB+'/zip'; clearInterval(timer); timer=setInterval(poll,1200); poll(); $('prog').scrollIntoView({behavior:'smooth'});}
 $('go_pdf').onclick=()=>{const p=pdfParams(); if(p.mode!='list'&&!p.url)return alert('أدخل رابط الموقع'); if(p.mode=='list'&&!p.url_list.trim())return alert('أدخل الروابط'); start('pdf',p);};
-$('merge_pdf').onclick=()=>{const p=pdfParams(); if(!p.project&&!p.url)return alert('أدخل اسم المشروع أو رابط الموقع');
- p.mode='list'; p.url_list=''; p.items=[]; p.merge=true; p.only_new=true; p.html_page=false; start('pdf',p);};
 $('disc_pdf').onclick=()=>{const p=pdfParams(); if(!p.url)return alert('أدخل رابط الموقع'); hideCard('pick'); start('discover',p);};
 $('go_docs').onclick=()=>{const p=docsParams(); if(!p.url)return alert('أدخل رابط الموقع'); if(!p.types.length)return alert('اختر نوعاً'); start('docs',p);};
 $('scan_docs').onclick=()=>{const p=docsParams(); if(!p.url)return alert('أدخل رابط الموقع'); p.scan_only=true; hideCard('pick'); start('docs',p);};
@@ -452,7 +441,6 @@ $('go_batch').onclick=()=>{if(!V('b_sites').trim())return alert('أدخل الم
  start('batch',{sites:V('b_sites'),task:document.querySelector('input[name=btask]:checked').value,pdf:pdfParams(),docs:docsParams()});};
 $('stop').onclick=()=>JOB&&fetch('/api/job/'+JOB+'/stop',{method:'POST'}).then(poll);
 $('pause').onclick=()=>JOB&&fetch('/api/job/'+JOB+'/pause',{method:'POST'}).then(poll);
-$('clear').onclick=()=>JOB&&fetch('/api/job/'+JOB+'/clear',{method:'POST'}).then(()=>{$('log').textContent='';});
 $('openf').onclick=()=>JOB&&fetch('/api/job/'+JOB+'/open',{method:'POST'});
 function hsize(n){n=+n||0;const u=['B','KB','MB','GB'];let i=0;while(n>=1024&&i<3){n/=1024;i++;}return (i?n.toFixed(1):n.toFixed(0))+' '+u[i];}
 function hms(t){t=Math.max(0,Math.round(+t||0));const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0');}
@@ -481,7 +469,7 @@ async function poll(){if(!JOB)return; const myJob=JOB; const j=await (await fetc
  if(j.main){$('mainf').style.display='block';$('mainf').innerHTML=`⭐ <a href="${j.main.url}" target="_blank">${esc(j.main.name)}</a> — <a href="${j.main.url}?dl=1">تنزيل</a>`;}
  if(!live){clearInterval(timer); if(j.found&&j.found.length&&!PICKED[j.id]){PICKED[j.id]=1; j.kind=='dups'?showDups(j):showPick(j);}
   else if(j.kind=='dups'&&!PICKED[j.id]&&j.status=='done'){PICKED[j.id]=1; alert('لا توجد ملفات مكررة ✅');}
-  if(CURPF&&['ocr','compress','epub'].includes(j.kind))openFiles(CURPF,true);}}
+  if(CURPF&&['mergesel','pdf'].includes(j.kind)&&CURTAB=='proj')openFiles(CURPF,true);}}
 // ---------- المعاينة
 function showPick(j){const isDocs=j.kind=='docs'; PICK={kind:isDocs?'docs':'pdf',project:j.project,items:j.found.map((x,i)=>({...x,i,sel:!x.exists}))};
  $('pk_title').textContent=isDocs?'📥 اختر الوثائق للتنزيل':'📄 اختر المقالات للتحويل'; $('pk_go').textContent=isDocs?'▶ تنزيل المحدد':'▶ تحويل المحدد';
@@ -499,10 +487,8 @@ function renderPick(){const vis=visible();
 function cnt(){const n=PICK.items.filter(x=>x.sel).length; $('pk_cnt').textContent=`المحدد: ${n} من ${PICK.items.length}`;}
 $('pk_filter').oninput=renderPick;
 $('pk_sec').onchange=()=>{const s=V('pk_sec'); if(!PICK.folderEdited)$('pk_folder').value=s?(PICK.project+' - '+s):PICK.project; renderPick();};
-$('pk_all').onclick=()=>{PICK.items.forEach(x=>x.sel=true);renderPick();};
+$('pk_all').onclick=()=>{visible().forEach(x=>x.sel=true);renderPick();};
 $('pk_none').onclick=()=>{PICK.items.forEach(x=>x.sel=false);renderPick();};
-$('pk_secsel').onclick=()=>{const s=V('pk_sec'); if(!s)return alert('اختر القسم أولاً من القائمة');
- PICK.items.forEach(x=>x.sel=((x.section||'عام')==s)); renderPick();};
 $('pk_folder').oninput=()=>{PICK.folderEdited=true;};
 $('pk_new').onclick=()=>{PICK.items.forEach(x=>x.sel=!x.exists);renderPick();};
 $('pk_close').onclick=()=>hideCard('pick');
@@ -513,28 +499,30 @@ $('pk_go').onclick=()=>{const sel=PICK.items.filter(x=>x.sel); if(!sel.length)re
  else{const p=docsParams(); p.project=PICK.project; p.only_new=true; p.urls=sel.map(x=>({url:x.url,src:x.src,hint:x.title?{text:x.title}:null})); start('docs',p);}
  hideCard('pick');};
 // ---------- المشاريع والبحث
-async function loadProjects(){const ps=await (await fetch('/api/projects')).json();
- const cur=V('s_proj'); $('s_proj').innerHTML='<option value="">كل المشاريع</option>'+ps.map(p=>`<option ${p.name==cur?'selected':''}>${esc(p.name)}</option>`).join('');
- $('plist').innerHTML=ps.length?ps.map(p=>`<div class="proj"><div><b>📁 ${esc(p.name)}</b> <span class="hint" style="direction:ltr">${esc(p.site)}</span>
+async function loadProjects(){const ps=await (await fetch('/api/projects')).json(); PS=ps;
+ $('plist').innerHTML=ps.length?ps.map((p,i)=>`<div class="proj"><div><b>📁 ${esc(p.name)}</b> <div class="hint" style="direction:ltr;text-align:right">${esc(p.site)}</div>
   <div class="m"><span>📄 ${p.pages} صفحة</span><span>📥 ${p.docs} وثيقة</span><span>💾 ${p.size}</span><span>🕒 ${p.updated}</span></div>
-  <div class="row" style="margin-top:8px">${p.book?`<a class="btn sm" href="${p.book}" target="_blank">📖 الكتاب الكامل</a>`:''}${p.mdocs?`<a class="btn sm" href="${p.mdocs}" target="_blank">📚 الوثائق المدمجة</a>`:''}</div></div>
+  ${p.book?`<div class="row" style="margin-top:8px"><a class="btn sm" href="${p.book}" target="_blank">📖 فتح الكتاب الكامل</a></div>`:''}</div>
   <div class="row" style="align-content:flex-start;justify-content:flex-end">
-  <button class="btn sec sm" onclick="pAct('${esc(p.name)}','open')">📂 فتح</button>
-  <button class="btn red sm" onclick="delProject('${esc(p.name)}')">🗑 حذف المشروع</button>
-  <a class="btn sec sm" href="/api/project/${encodeURIComponent(p.name)}/zip">🗜 ZIP</a>
-
-  <button class="btn sm" onclick="openFiles('${esc(p.name)}')">🗂 الملفات والأدوات</button>
-  ${p.site?`<button class="btn sec sm" onclick="pUpd('${esc(p.name)}','${esc(p.site)}')">🆕 تحديث الجديد</button>`:''}</div></div>`).join(''):'<div class="hint">لا توجد مشاريع بعد.</div>';}
+  <button class="btn sm" data-a="files" data-i="${i}">🗂 الملفات</button>
+  ${p.pages>1?`<button class="btn sec sm" data-a="book" data-i="${i}">📚 PDF واحد</button>`:''}
+  ${p.site?`<button class="btn sec sm" data-a="upd" data-i="${i}">🆕 تحديث الجديد</button>`:''}
+  <button class="btn sec sm" data-a="zip" data-i="${i}">📤 ZIP</button>
+  <button class="btn red sm" data-a="del" data-i="${i}">🗑 حذف</button></div></div>`).join(''):'<div class="hint">لا توجد مشاريع بعد.</div>';}
+let PS=[];
+$('plist').addEventListener('click',e=>{const b=e.target.closest('button[data-a]'); if(!b)return; const p=PS[+b.dataset.i]; if(!p)return;
+ const a=b.dataset.a;
+ if(a=='files')openFiles(p.name);
+ if(a=='book'){const q=pdfParams(); Object.assign(q,{project:p.name,url:p.site||'',mode:'list',url_list:'',items:[],merge:true,only_new:true,html_page:false}); start('pdf',q);}
+ if(a=='upd'){const q=pdfParams(); Object.assign(q,{project:p.name,url:p.site,mode:'site',only_new:true}); start('pdf',q);}
+ if(a=='zip')fetch('/api/project/'+encodeURIComponent(p.name)+'/zip',{method:'POST'});
+ if(a=='del')delProject(p.name);});
 async function delProject(n){if(!confirm(`حذف المشروع «${n}» وكل ملفاته نهائياً؟`))return;
- const t=prompt('للتأكيد اكتب اسم المشروع كما هو:'); if(t===null)return; if(t.trim()!==n)return alert('الاسم غير مطابق — لم يُحذف شيء');
  const r=await (await fetch('/api/project/'+encodeURIComponent(n),{method:'DELETE'})).json();
  if(r.error)return alert(r.error); if(CURPF==n){hideCard('pfiles');CURPF=null;} loadProjects();}
 async function delFile(i){const x=PF[i]; if(!confirm(`حذف «${x.name}» نهائياً؟`))return;
  const r=await (await fetch('/api/project/'+encodeURIComponent(CURPF)+'/file?rel='+encodeURIComponent(x.rel),{method:'DELETE'})).json();
  if(r.error)return alert(r.error); openFiles(CURPF,true);}
-function pAct(n,a){fetch('/api/project/'+encodeURIComponent(n)+'/'+a,{method:'POST'});}
-function pJob(kind,n){const p=pdfParams(); start(kind,{project:n,num_format:p.num_format,num_pos:p.num_pos,toc:true,paper:p.paper});}
-function pUpd(n,site){const p=pdfParams(); p.project=n; p.url=site; p.mode='site'; p.only_new=true; start('pdf',p);}
 $('p_refresh').onclick=loadProjects;
 async function doSearch(){const q=V('s_q').trim(); if(q.length<2)return; $('s_info').textContent='جارٍ البحث...';
  const r=await (await fetch('/api/search?q='+encodeURIComponent(q)+'&project='+encodeURIComponent(V('s_proj')))).json();
@@ -547,21 +535,12 @@ let CURPF=null, PF=[];
 const readable=e=>['pdf','epub','html','htm','txt'].includes(e);
 const readUrl=(p,rel,page)=>'/proj/'+encodeURIComponent(p)+'/'+rel.split('/').map(encodeURIComponent).join('/');
 async function openFiles(name,keep){if(CURPF!==name){MSEL=[];} CURPF=name; PF=await (await fetch('/api/project/'+encodeURIComponent(name)+'/files'+(C('pf_pages')?'?pages=1':''))).json();
- toolStatus(); $('pf_title').textContent='🗂 ملفات وأدوات: '+name; if(!V('mg_name'))$('mg_name').value=name+' - دمج'; mgCount(); showCard('pfiles'); renderFiles(); if(!keep)$('pfiles').scrollIntoView({behavior:'smooth'});}
+ $('pf_title').textContent='🗂 ملفات وأدوات: '+name; if(!V('mg_name'))$('mg_name').value=name+' - دمج'; mgCount(); showCard('pfiles'); renderFiles(); if(!keep)$('pfiles').scrollIntoView({behavior:'smooth'});}
 function renderFiles(){const f=V('pf_q').trim().toLowerCase(); const L=PF.filter(x=>!f||x.rel.toLowerCase().includes(f));
  $('pf_cnt').textContent=`${L.length} ملف`;
  $('pf_list').innerHTML=L.map(x=>{const i=PF.indexOf(x); return `<div class="pfr${MSEL.includes(x.rel)?' sel':''}"><div>${x.ext=='pdf'?`<input type="checkbox" class="mgc" data-rel="${esc(x.rel)}" ${MSEL.includes(x.rel)?'checked':''}> `:'<span style="display:inline-block;width:20px"></span>'}<span class="ic">${x.ext}</span> <a href="${x.url}" target="_blank" style="color:var(--txt);text-decoration:none">${esc(x.name)}</a>
-  ${x.scanned?'<span class="tag" style="background:#4a3510;color:#f1c470">مصوّر</span>':''}${x.has_ocr?'<span class="tag">له OCR</span>':''}${x.has_comp?'<span class="tag">له نسخة مضغوطة</span>':''}
   <br><small>${esc(x.dir)} • ${x.size}</small></div><div class="row">
-  ${readable(x.ext)?`<a class="btn sm" href="${readUrl(CURPF,x.rel)}" target="_blank">📖 قراءة</a>`:''}
-<button class="btn red sm" onclick="delFile(${i})" title="حذف">🗑</button></div></div>`;}).join('')||'<div class="hint" style="padding:10px">لا ملفات</div>';}
-async function toolStatus(){try{const t=await (await fetch('/api/tools/status')).json();
- $('tl_tess').innerHTML=t.tesseract?`<span class="okk">✔ Tesseract مثبت${t.ara?' (مع العربية)':' — العربية تُنزَّل تلقائياً'}</span>`
-  :`<span class="no">✖ Tesseract غير مثبت</span>${t.windows?'<button class="btn warn sm" onclick="installTool(\'tesseract\')">⬇ تثبيت تلقائياً</button>':''}`;
- $('tl_gs').innerHTML=t.gs?'<span class="okk">✔ Ghostscript مثبت — ضغط أقوى</span>'
-  :`<span class="no">Ghostscript غير مثبت (اختياري)</span>${t.windows?'<button class="btn sec sm" onclick="installTool(\'gs\')">⬇ تثبيت</button>':''}`;}catch(e){}}
-function installTool(w){if(!confirm(w=='tesseract'?'تثبيت برنامج Tesseract (قارئ النصوص من الصور)؟ قد يطلب ويندوز الموافقة.':'تثبيت Ghostscript لضغط أقوى؟'))return;
- start('install',{project:CURPF||'_tools',what:w}); const t=setInterval(async()=>{const j=await (await fetch('/api/job/'+JOB)).json(); if(j.status!='running'){clearInterval(t); toolStatus();}},3000);}
+  <a class="btn sec sm" href="${x.url}?dl=1" title="مشاركة">📤</a><button class="btn red sm" data-del="${i}" title="حذف">🗑</button></div></div>`;}).join('')||'<div class="hint" style="padding:10px">لا ملفات</div>';}
 let MSEL=[];
 function mgCount(){const n=MSEL.length; $('mg_cnt').textContent=n?`المحدد: ${n} ملف`:'لم تحدد شيئاً'; }
 $('pf_list').addEventListener('change',e=>{const c=e.target; if(!c.classList.contains('mgc'))return; const r=c.dataset.rel;
@@ -572,14 +551,9 @@ $('mg_go').onclick=()=>{if(MSEL.length<2)return alert('حدد ملفين على 
  const by=Object.fromEntries(PF.map(x=>[x.rel,x])); let L=MSEL.filter(r=>by[r]);
  const o=V('mg_order'); if(o=='name')L.sort((a,b)=>a.localeCompare(b,'ar',{numeric:true})); if(o=='old')L.sort((a,b)=>by[a].mtime-by[b].mtime); if(o=='new')L.sort((a,b)=>by[b].mtime-by[a].mtime);
  start('mergesel',{project:CURPF,files:L,out_name:V('mg_name').trim()||(CURPF+' - دمج'),toc:C('mg_toc'),num_format:V('mg_num'),num_pos:'bottom-center',paper:'A4'});};
+$('pf_list').addEventListener('click',e=>{const b=e.target.closest('button[data-del]'); if(b)delFile(+b.dataset.del);});
+$('pf_open').onclick=()=>CURPF&&fetch('/api/project/'+encodeURIComponent(CURPF)+'/open',{method:'POST'});
 $('pf_q').oninput=renderFiles; $('pf_pages').onchange=()=>CURPF&&openFiles(CURPF,true);
-function toolJob(kind){if(!CURPF)return; const b={project:CURPF};
- if(kind=='ocr'){b.lang=V('ocr_lang');b.dpi=+V('ocr_dpi');} if(kind=='compress'){b.level=V('cmp_level');b.min_mb=+V('cmp_min');}
- if(kind=='dups')b.pages=false;
- if(kind=='renumber'){if(!confirm('إعادة تسمية ملفات المقالات حسب رقم الحلقة في عناوينها، ثم إعادة بناء الكتاب؟'))return; Object.assign(b,pdfParams(),{project:CURPF});}
- start(kind,b);}
-function fileJob(kind,i){const x=PF[i]; const b={project:CURPF,files:[x.rel]};
- if(kind=='ocr'){b.lang=V('ocr_lang');b.dpi=+V('ocr_dpi');} if(kind=='compress')b.level=V('cmp_level'); start(kind,b);}
 // ---------- المكرر
 let DUPS=[];
 function showDups(j){DUPS=j.found; const waste=DUPS.reduce((a,g)=>a+g.files.slice(1).reduce((b,f)=>b+f.bytes,0),0);
@@ -650,6 +624,9 @@ $('ka_test').onclick=async()=>{const d=srcForm(); d.q=V('ka_q').trim()||'كتا�
  $('ka_out').innerHTML=r.error?`<span style="color:var(--bad)">✖ ${esc(r.error)}</span>`:`✔ وجدت ${r.count} نتيجة${r.count?': '+r.sample.map(esc).join(' • '):' — جرّب تعديل «نمط روابط الكتب» أو تفعيل «يحتاج متصفح»'}`;};
 $('ka_save').onclick=async()=>{const r=await fetch('/api/sources',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(srcForm())});
  const j=await r.json(); if(j.error)return alert(j.error); SRC=j; renderSources(); EDIT_ID=null; fillSrc({}); $('ka_out').textContent='✔ تم الحفظ — ستظهر ضمن المصادر';};
-loadSources();
+function setTheme(l){document.body.classList.toggle('light',l); $('thm').textContent=l?'🌙 ليلي':'☀ نهاري'; try{localStorage.setItem('theme',l?'light':'dark');}catch(e){}}
+try{setTheme(localStorage.getItem('theme')=='light');}catch(e){}
+$('thm').onclick=()=>setTheme(!document.body.classList.contains('light'));
+try{$('ver').textContent='Android '+(window.Android?Android.version():'');}catch(e){}
 $('k_go').onclick=bookSearch; $('k_q').onkeydown=e=>{if(e.key=='Enter')bookSearch();}; $('s_q').onkeydown=e=>{if(e.key=='Enter')doSearch();};
 </script></body></html>

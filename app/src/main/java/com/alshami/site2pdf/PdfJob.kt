@@ -111,10 +111,14 @@ object PdfJob {
             .put("popups", p.optBoolean("popups")).put("noimg", p.optBoolean("noimg")).put("custom", p.optString("custom").trim())
         Renderer.blockAds = p.optBoolean("ads"); Renderer.blockImages = p.optBoolean("noimg")
         val attrs = PdfOps.attrs(p)
-        val desktopLook = p.optString("look", "desktop") == "desktop"
+        val look = p.optString("look", "desktop")
+        val desktopLook = look == "desktop"
+        val readLook = look == "read"
+        val fontSize = p.optInt("font_size", 20).coerceIn(12, 40)
         val textDir = p.optString("dir", "auto")
         Renderer.setDesktop(desktopLook)
         if (desktopLook) job.log("🖥 شكل الصفحة: مطابق للموقع كما يظهر على الكمبيوتر")
+        if (readLook) job.log("📖 شكل الصفحة: نص وصور بخط ${fontSize}px")
         val fmt = p.optString("num_format", "dash"); val pos = p.optString("num_pos", "bottom-center")
         if (headed) job.log("🖥 وضع «أنا إنسان»: إذا ظهرت صفحة تحقق يظهر المتصفح أسفل الشاشة لتكملها بنفسك")
 
@@ -161,7 +165,11 @@ object PdfJob {
                     val fname = (if (p.optBoolean("number_files", true)) String.format("%04d - ", num) else "") + datePart + safeName(title, 70) + ".pdf"
                     val sdir = if (section.isNotEmpty()) File(pagesDir, safeName(section, 50)) else pagesDir
                     val f = File(sdir, fname)
-                    val printed = if (desktopLook) {
+                    val printed = if (readLook && artHtml.length > 50) {
+                        Renderer.loadHtml(readerPage(title, artHtml, url, fontSize, textDir))
+                        Renderer.waitImages()
+                        Renderer.printPdf(f, attrs)
+                    } else if (desktopLook) {
                         delay(500)
                         Renderer.printSnapshot(f, attrs).also { if (!it) job.log("  ⚠ تعذّر الرسم المطابق — استخدام طريقة الطباعة") } || Renderer.printPdf(f, attrs)
                     } else Renderer.printPdf(f, attrs)
@@ -230,6 +238,23 @@ object PdfJob {
         }
         if (sp.length() == 0) throw IllegalStateException("لم يتم تحويل أي صفحة")
         job.finish("انتهت العملية ✅ — $newCount صفحة جديدة")
+    }
+
+    /** صفحة قراءة: نص المقال وصوره بالخط والاتجاه المختارين */
+    fun readerPage(title: String, art: String, url: String, fs: Int, dir0: String): String {
+        val plain = art.replace(Regex("<[^>]+>"), " ")
+        val dir = if (dir0 == "rtl" || dir0 == "ltr") dir0
+            else if (Regex("[\u0600-\u06FF]").findAll(plain).count() >= Regex("[A-Za-z]").findAll(plain).count()) "rtl" else "ltr"
+        val h1 = if (Regex("<h1", RegexOption.IGNORE_CASE).containsMatchIn(art)) "" else "<h1>${esc(title)}</h1>"
+        return """<!DOCTYPE html><html dir="$dir"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="${esc(url)}"><style>
+body{margin:0;padding:0 2px;font-family:'Noto Naskh Arabic','Noto Sans Arabic',serif;font-size:${fs}px;line-height:1.9;color:#111;background:#fff;direction:$dir;text-align:start}
+*{direction:$dir;max-width:100%!important;float:none!important;position:static!important}
+h1{font-size:1.5em;line-height:1.4;margin:0 0 .6em}h2{font-size:1.3em}h3{font-size:1.15em}p{margin:0 0 .8em}
+img,video,svg,picture{max-width:100%!important;height:auto!important;display:block;margin:.6em auto;page-break-inside:avoid}
+table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:4px}
+pre,code,pre *{direction:ltr!important;text-align:left;white-space:pre-wrap;font-size:.8em}a{color:#1a4f8b;text-decoration:none}
+.src{font-size:12px;color:#777;direction:ltr;text-align:left;margin-top:2em;border-top:1px solid #ddd;padding-top:6px;word-break:break-all}
+</style></head><body>$h1$art<div class="src">${esc(url)}</div></body></html>"""
     }
 
     fun epKey(e: JSONObject): Int = if (e.has("ep") && !e.isNull("ep")) e.optInt("ep", 99999) else titleNumber(e.optString("title")) ?: 99999
